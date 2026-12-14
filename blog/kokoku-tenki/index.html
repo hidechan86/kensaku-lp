@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>入札公告を見つけたら、Excel の管理表に何を写すか｜帯広市の告示を例に｜Kensaku Cloud</title>
+<meta name="description" content="入札公告を見つけたとき、管理表のどの欄に何を写すかを、帯広市の告示1件を例にまとめました。2枚に分かれた告示から欄を拾う、「入札日の８日前」のような締切を日付にする、締切を工事の表とは別の表に縦に持つ、の3つの手順です。記入例と空欄のテンプレ付き。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kensaku.den-den.jp/blog/kokoku-tenki/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kensaku.den-den.jp/blog/kokoku-tenki/">
+<meta property="og:title" content="入札公告を見つけたら、Excel の管理表に何を写すか">
+<meta property="og:description" content="入札公告を見つけたとき、管理表のどの欄に何を写すかを、帯広市の告示1件を例にまとめました。2枚に分かれた告示から欄を拾う、「入札日の８日前」のような締切を日付にする、締切を工事の表とは別の表に縦に持つ、の3つの手順です。記入例と空欄のテンプレ付き。">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0F3BQCRS3W"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0F3BQCRS3W');</script>
+<link rel="icon" type="image/svg+xml" href="/blog/img/kensaku_logo.svg">
+<link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="brand" href="https://kensaku.den-den.jp/"><img src="/blog/img/kensaku_logo.svg" alt="">Kensaku Cloud</a><div class="right"><span class="by"><span>提供</span><img src="/blog/img/denden_logo.png" alt="DENDEN"></span><a class="lnk" href="/blog/">記事の一覧</a></div></div></header>
+
+<main class="col">
+  <p class="kicker">北海道の入札実務</p>
+  <h1>入札公告を見つけたら、<br>Excel の管理表に何を写すか</h1>
+  <p class="dek">帯広市の告示を例に</p>
+  <p class="meta">2026年12月時点の内容　文：株式会社DENDEN</p>
+
+  <div class="lead prose">
+    <p>市のホームページで、地元の工事の告示を見つけた。管理表に写そうと PDF を開くと、入札の日は書いてあるのに、参加の意思表明書の締切は「入札日の８日前」としか書かれていない。工事場所を探すと本文にはなく、もう1つの PDF に「岩内町」とだけある。</p>
+    <p>公告のどこに何が書かれているかは、発注者によって変わります。この記事では、帯広市の告示1件を例に、管理表のどの欄に何を写すか、日付の書かれていない締切をどう日付にするかを、3つの手順にまとめます。</p>
+  </div>
+
+  <div class="herofig">
+    <p class="lab">2枚の告示を、2つの表に写す</p>
+    <svg viewBox="0 0 340 180" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, sans-serif" role="img" aria-label="共通事項と別表の2枚の告示から、工事の表に1行、締切表に締切ごとに1行ずつ写す">
+      <rect x="14" y="14" width="150" height="40" rx="3" fill="#fffdf6"/>
+      <text x="26" y="31" font-size="11" fill="#6b746f">告示の共通事項</text>
+      <text x="26" y="46" font-size="12.5" font-weight="700" fill="#1a1f1c">締切・出し方</text>
+      <rect x="176" y="14" width="150" height="40" rx="3" fill="#fffdf6"/>
+      <text x="188" y="31" font-size="11" fill="#6b746f">工事ごとの別表</text>
+      <text x="188" y="46" font-size="12.5" font-weight="700" fill="#1a1f1c">場所・工期・等級</text>
+      <path d="M89 54 V72 M251 54 V72 M89 72 H251 M90 72 V86 M250 72 V86" fill="none" stroke="#ffd84a" stroke-width="1.6"/>
+      <rect x="14" y="86" width="152" height="80" rx="3" fill="#2a6a55"/>
+      <text x="26" y="106" font-size="13" font-weight="800" fill="#ffd84a">工事の表</text>
+      <g font-size="11.5" fill="#fff"><text x="26" y="126">1工事＝1行</text><text x="26" y="142">場所・工期・等級</text><text x="26" y="158">直近の締切</text></g>
+      <rect x="174" y="86" width="152" height="80" rx="3" fill="#2a6a55"/>
+      <text x="186" y="106" font-size="13" font-weight="800" fill="#ffd84a">締切表</text>
+      <g font-size="11.5" fill="#fff"><text x="186" y="126">1締切＝1行</text><text x="186" y="142">原文と日付</text><text x="186" y="158">出し方・社内の期限</text></g>
+    </svg>
+  </div>
+  <p class="fig-cap">この告示の締切は4つ（うち1つは、最低価格で入札した会社だけのもの）と開札でした。工事の表の1行には入りきらないので、締切は別の表に写します。</p>
+
+  <div class="toc"><b>目次</b><ol>
+    <li><a href="#s1">2枚を開いて、写す欄を拾う（担当）</a></li>
+    <li><a href="#s2">締切を日付にする（担当が計算し、社長が確かめる）</a></li>
+    <li><a href="#s3">締切は別の表に、縦に写す（担当）</a></li>
+    <li><a href="#ex">記入例</a>／<a href="#tpl">管理表のテンプレ</a></li>
+  </ol></div>
+
+  <div class="prose">
+    <p>例にするのは、帯広市告示第225号（令和8年9月28日）の「林道橋補修工事」です。帯広市は、入札の公告を「告示」として出しています。入札は2026年10月20日で、受付はすでに終わっています。</p>
+
+    <h2 id="s1">1. 2枚を開いて、写す欄を拾う（担当）</h2>
+    <p>この告示は2枚でできています。締切や出し方を書いた「共通事項」と、工事ごとの「別表」です。工事場所・工期・等級は、別表にだけ書かれていました。</p>
+    <div class="doc">
+      <div class="top"><span class="tag">別表の原文</span><span class="closed">受付終了</span><span class="src">帯広市告示第225号 別表（R8.9.28）</span></div>
+      <figure><div class="clip"><img class="line" src="/blog/img/b_kouji.png" alt="別表：林道橋補修工事"></div><figcaption><b>工事名</b>　林道橋補修工事（別表 2）</figcaption></figure>
+      <figure><div class="clip"><img class="line" src="/blog/img/b_basho.png" alt="別表：岩内町"></div><figcaption><b>工事場所</b>　「岩内町」とだけ書かれている（別表 2）</figcaption></figure>
+      <p class="foot">黄色の線は当社で付けたものです。原文は記事の最後の資料から開けます。</p>
+    </div>
+    <p>管理表の欄と、この告示で書かれていた場所を並べるとこうなります。</p>
+    <table class="plain">
+      <tbody>
+        <tr><th>工事名</th><td>別表（共通事項の1にも）。林道橋補修工事</td></tr>
+        <tr><th>工事場所</th><td>別表。「岩内町」とだけ書かれている</td></tr>
+        <tr><th>工種・等級</th><td>別表。土木一式工事、Ａ等級またはＢ等級</td></tr>
+        <tr><th>工期</th><td>別表。契約締結日の翌日（休日なら翌開庁日）から令和9年3月15日まで</td></tr>
+        <tr><th>地域の条件</th><td>別表。帯広市内に建設業許可の本店を有する者</td></tr>
+        <tr><th>締切と開札</th><td>共通事項の3・4・8・9・10</td></tr>
+        <tr><th>出し方・同封する書類</th><td>共通事項と別表。締切ごとに違う（3で写す）</td></tr>
+      </tbody>
+    </table>
+    <p>工事場所は、町名だけだと、ほかの市町村にある同じ名前と取り違えることがあります（北海道には後志の岩内町もあります）。設計図書の位置図などで場所を確かめてから、市名を補って「帯広市 岩内町」のように写します。設計図書は、告示と同じ市のページに載っていました。</p>
+    <p>管理表には「読んだファイル」の欄も作り、2枚とも書いておきます。共通事項だけを見て、別表の参加条件を読み落とすことを防げます。</p>
+
+    <h2 id="s2">2. 締切を日付にする（担当が計算し、社長が確かめる）</h2>
+    <p>共通事項の締切と開札の書き方です。</p>
+    <div class="doc">
+      <div class="top"><span class="tag">告示の原文</span><span class="closed">受付終了</span><span class="src">帯広市告示第225号 共通事項（R8.9.28）</span></div>
+      <figure><div class="clip"><img class="line" src="/blog/img/b_ishi.png" alt="入札日の8日前"><img class="line" src="/blog/img/b_ishi2.png" alt="休日の場合は、前開庁日）"></div><figcaption><span class="num r">1</span><b>入札参加意思表明書</b>　公告の日から、入札日の８日前（土曜日・日曜日・休日なら前開庁日）まで。受付は午前8時45分から午後5時30分（3(2)イ）</figcaption></figure>
+      <figure><div class="clip"><img class="line" src="/blog/img/b_shitsumon.png" alt="入札日の5日前"></div><figcaption><span class="num">2</span><b>設計図書に対する質問</b>　入札日の５日前（土曜日・日曜日・休日なら前開庁日）まで（8(2)）</figcaption></figure>
+      <figure><div class="clip"><img class="line" src="/blog/img/b_nyusatsu.png" alt="郵便入札による"><img class="line" src="/blog/img/b_nyusatsu2.png" alt="令和8年10月19日 午後5時30分まで"></div><figcaption><span class="num">3</span><b>入札書</b>　郵便入札。到達期限は10月19日午後5時30分（9(1)(2)）</figcaption></figure>
+      <figure><div class="clip"><img class="line" src="/blog/img/b_kaisatsu.png" alt="令和8年10月20日 午前9時30分"></div><figcaption><span class="num">4</span><b>入札及び開札</b>　10月20日午前9時30分（10(1)）</figcaption></figure>
+      <p class="foot">黄色の線は当社で付けたものです。原文は記事の最後の資料から開けます。</p>
+    </div>
+    <p>日付が書かれているのは、3の入札書と4の開札だけです。1と2は、入札日から数えて日付にします。「開庁日」は市役所が開いている日、「前開庁日」はその前の開いている日のことです。</p>
+    <ul>
+      <li><b>意思表明書</b>：入札日10月20日の8日前は10月12日（月）。スポーツの日で休日なので、前の開庁日の<b>10月9日（金）</b>まで。受付は午前8時45分から午後5時30分</li>
+      <li><b>質問</b>：5日前は10月15日（木）。開庁日なので<b>10月15日</b>まで</li>
+    </ul>
+    <p>計算した日は、原文の書き方と並べて写します。日付だけを写すと、入札日が変わったときに計算し直せません。担当が計算した日は、社長がカレンダーで確かめます。</p>
+    <p>Excel なら WORKDAY 関数で計算できます。「入札日の８日前、休日なら前開庁日」は <code>=WORKDAY(入札日-8+1,-1,休み表)</code> です。「休み表」には、祝日を並べた範囲を指定します。年末年始の閉庁日は祝日の一覧に入っていないので、休み表に足しておきます。何日から閉庁するかは、発注者ごとに確かめます。</p>
+
+    <h2 id="s3">3. 締切は別の表に、縦に写す（担当）</h2>
+    <p>この告示は「事後審査型」です（告示の書き出し）。入札の前は意思表明書で参加を伝えるだけで、資格の審査は入札のあと、最低価格で入札した会社について行います。そのため、締切と出し方は次のようになっていました。</p>
+    <ul>
+      <li>意思表明書：持参、郵送またはファクシミリ（3(2)ア）</li>
+      <li>質問：書面で、持参、郵送またはファクシミリ（8(1)）</li>
+      <li>入札書：郵便入札。一般書留郵便、簡易書留郵便またはレターパックプラスに限る。参加資格審査申請書と工事費内訳書を同封する（9(1)(4)・4(2)ア・別表8）</li>
+      <li>配置予定技術者経歴書と同種工事の実績書：入札のあと、最低価格で入札した会社だけが、入札日の午後3時までに持参かファクシミリで出す（4(2)イ）</li>
+    </ul>
+    <p>4つ目は、自社が最低価格になったときにだけ来る締切です。入札日の午後に慌てないよう、入札書を出す前にそろえておきます。</p>
+    <p><a href="/blog/kokoku-miotoshi-checklist/#s2">見落としを減らす記事</a>では、管理表の締切の欄を、参加申請・質問・入札書・開札の4つに分けました。この告示のように締切がそれより多かったり、締切ごとに出し方が違ったりするときは、工事の表とは別に<b>締切表</b>を作り、1つの締切を1行にすると入ります。工事の表には締切表からいちばん近い締切だけを写し、締切が過ぎたら担当が次の締切に書き換えます。</p>
+    <p>入札書の期限は「到達期限」です。郵便が届く日なので、自社で動くのは出す日です。締切表には、原文の締切と社内の期限を別の欄に書きます。</p>
+    <p>締切の数や書き方は、発注者や公告によって違います。たとえば<a href="/blog/shimekiri-calendar/">カレンダーの記事</a>で使った旭川開発建設部の公告は、締切が日時で書かれ、申請書と入札書は原則として電子入札、入札保証金の書類は別に持参か書留郵便など（同等の託送も可）で出す形でした。帯広市のこの告示では、入札保証金は免除されています（12(1)）。締切表なら、公告ごとに行の数が違っても同じ表に入ります。</p>
+
+    <h2 id="ex">記入例</h2>
+    <p>例の告示を、管理表の2つの表に写すとこうなります。</p>
+    <div class="ex">
+      <p class="h"><i>記入例</i>原文と日付は例の告示の事実です。社内の期限と「参加するか」は、架空の会社（帯広市内に本店がある土木会社）のものです</p>
+      <p><b>工事の表（1工事＝1行）</b></p>
+      <div class="tw"><table class="plain">
+        <tbody>
+          <tr><th>発注者</th><td>帯広市（総務部総務室契約管財課）</td></tr>
+          <tr><th>工事名</th><td>林道橋補修工事</td></tr>
+          <tr><th>工事場所</th><td>帯広市 岩内町</td></tr>
+          <tr><th>工種・等級</th><td>土木一式工事　A,B</td></tr>
+          <tr><th>工期</th><td>契約締結日の翌日〜R9.3.15</td></tr>
+          <tr><th>直近の締切</th><td>10/9（金）意思表明書</td></tr>
+          <tr><th>読んだファイル</th><td>告示第225号 共通事項、別表</td></tr>
+          <tr><th>参加するか</th><td>出る（技術者は社長が10/7までに決める）</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>締切表（1締切＝1行）</b></p>
+      <div class="tw"><table class="stack lab">
+        <thead><tr><th>締切の種類</th><th>原文</th><th>日付</th><th>出し方</th><th>社内の期限</th></tr></thead>
+        <tbody>
+          <tr><th>意思表明書</th><td data-l="原文">入札日の８日前（休日なら前開庁日）</td><td data-l="日付">10/9（金）17:30</td><td data-l="出し方">持参・郵送・FAX</td><td data-l="社内の期限">10/8（木）</td></tr>
+          <tr><th>質問</th><td data-l="原文">入札日の５日前（休日なら前開庁日）</td><td data-l="日付">10/15（木）</td><td data-l="出し方">書面で持参・郵送・FAX</td><td data-l="社内の期限">10/14（水）</td></tr>
+          <tr><th>入札書・申請書</th><td data-l="原文">令和8年10月19日 午後5時30分まで（到達期限）</td><td data-l="日付">10/19（月）17:30 必着</td><td data-l="出し方">郵便（一般書留・簡易書留・レターパックプラス）。申請書と工事費内訳書を同封</td><td data-l="社内の期限">10/15（木）発送</td></tr>
+          <tr><th>技術者経歴書・実績書（最低価格の会社だけ）</th><td data-l="原文">入札後、最低価格入札者のみ、入札日の午後３時まで</td><td data-l="日付">10/20（火）15:00</td><td data-l="出し方">持参・FAX</td><td data-l="社内の期限">10/15（木）までにそろえる</td></tr>
+          <tr><th>開札</th><td data-l="原文">令和8年10月20日 午前9時30分</td><td data-l="日付">10/20（火）9:30</td><td data-l="出し方">—</td><td data-l="社内の期限">—</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <h2 id="tpl">管理表のテンプレ</h2>
+    <p>「コピーする」を押すと、Excel にそのまま貼れる形（タブ区切り）で、2つの表の見出しがコピーされます。工事の表と締切表は、同じファイルの別のシートにすると扱いやすいです。</p>
+    <div class="tool">
+      <div class="bar"><b>入札の管理表（2つの表）<small>工事の表と締切表</small></b><button class="copybtn" type="button" data-copy="tp"><span>コピーする</span></button></div>
+      <div class="body" id="tp">
+        <p class="hint mobile-only">→ 表は横に動かせます</p>
+        <h4>工事の表（1工事＝1行）</h4>
+        <div class="tw"><table>
+          <thead><tr><th>発注者</th><th>工事名</th><th>工事場所</th><th>工種・等級</th><th>工期</th><th>直近の締切</th><th>読んだファイル</th><th>参加するか</th></tr></thead>
+          <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+        </table></div>
+        <h4>締切表（1締切＝1行）</h4>
+        <div class="tw"><table>
+          <thead><tr><th>工事名</th><th>締切の種類</th><th>原文</th><th>日付</th><th>出し方</th><th>社内の期限</th></tr></thead>
+          <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+        </table></div>
+        <ul class="after"><li>告示が2枚以上なら、全部開いて「読んだファイル」に書いた</li><li>工事場所を確かめて、市町村名を補った</li><li>日付のない締切を計算し、原文と並べて写した（休み表に閉庁日も入れた）</li><li>締切ごとに出し方と同封する書類を写し、届く日の締切には出す日を社内の期限にした</li><li>締切が過ぎたら、工事の表の「直近の締切」を次の締切に書き換える</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="cta">公告や発注予定表から管理表への書き込みを自動にする Kensaku Cloud については、<a href="/#contact">資料（無料・9ページ）</a>でご覧いただけます。</p>
+
+  <p class="byline">文・株式会社DENDEN（入札公告の自動入力サービス Kensaku Cloud を提供しています）</p>
+
+  <div class="sources"><b>この記事で使った資料</b><ol>
+    <li>帯広市「<a href="https://www.city.obihiro.hokkaido.jp/sangyo/keiyaku/yotei/1005713.html" rel="noopener">告示（建設工事等発注情報）</a>」（2026年10月19日更新のページ。2026年12月15日に確認）</li>
+    <li>帯広市告示第225号（令和8年9月28日・10月20日入札分・受付は終了）：<a href="https://www.city.obihiro.hokkaido.jp/_res/projects/default_project/_page_/001/005/713/0928kokuji.pdf" rel="noopener">共通事項の<span class="nw">PDF</span></a>、<a href="https://www.city.obihiro.hokkaido.jp/_res/projects/default_project/_page_/001/005/713/0928betsu1.pdf" rel="noopener">林道橋補修工事 別表の<span class="nw">PDF</span></a>　<small>（2026年12月15日に掲載を確認）</small></li>
+  </ol></div>
+
+  <p class="series2">この連載のほかの記事：<a href="/blog/kokoku-miotoshi-checklist/">公告の見落としを減らす、社内の決まりとチェックリスト</a>、<a href="/blog/sekisan-mae-handan/">積算に入る前に、出るかどうかを決める判断表</a>、<a href="/blog/shimekiri-calendar/">入札の締切を Google カレンダーに手で入れるやり方</a>、<a href="/blog/hikitsugi-ichigyo/">社長が現場にいる日も入札を止めない、1行の引き継ぎ表</a></p>
+</main>
+<footer class="ftr"><div class="in"><a class="brand" href="https://kensaku.den-den.jp/"><img src="/blog/img/kensaku_logo.svg" alt="">Kensaku Cloud</a><span>入札公告の自動入力サービス</span><span style="display:flex;align-items:center;gap:8px">提供 <img class="dd" src="/blog/img/denden_logo.png" alt="株式会社DENDEN"></span><small>© DENDEN Co., Ltd.</small></div></footer>
+<script src="/blog/article.js"></script>
+</body>
+</html>
