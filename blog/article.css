@@ -1,0 +1,350 @@
+/* 連載「北海道の入札実務」記事の見た目 v2（2026-12-15 下書き・未公開）
+   方針：白地・1列・大きめの文字。主役は「本物の公告に蛍光ペン」の図。部品は 公告の図／記入例／使える道具 の3つだけ。
+   色：緑（LP の --g7）・赤（落とすと出られない所だけ）・蛍光ペンの黄色。 */
+:root{--g:#1e5644;--g2:#2a7259;--gl:#eef5f1;--ink:#1a1f1c;--sub:#5a6660;--mute:#8b9590;--line:#e6ebe8;--red:#c8372b;--mk:#ffd84a;--paper:#fffdf6;--amb:#e9a23b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.95;font-size:17px;font-feature-settings:"palt";letter-spacing:.02em;word-break:auto-phrase}
+a{color:var(--g)}
+.nw{white-space:nowrap}
+img{max-width:100%;display:block}
+
+/* 下書きの帯・未決の印（公開前に外す） */
+.draft{background:#fff4d6;color:#7a5a12;font-size:12.5px;text-align:center;padding:6px 12px;line-height:1.6}
+.todo{background:#fde3df;color:var(--red);font-weight:700;font-size:.85em;padding:1px 6px;border-radius:4px}
+a.todo-link{outline:2px dashed var(--red);outline-offset:2px}
+
+/* ヘッダー */
+.hdr{border-bottom:1px solid var(--line);background:#fff}
+.hdr .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--g);text-decoration:none;letter-spacing:0}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--amb);display:block}
+.hdr .lnk{font-size:14px;font-weight:700;text-decoration:none}
+
+/* 本文の列 */
+.col{max-width:700px;margin:0 auto;padding:0 20px}
+
+/* 冒頭 */
+.kicker{margin-top:44px;font-size:14px;font-weight:800;color:var(--g);letter-spacing:.08em}
+.kicker span{color:var(--mute);font-weight:700;letter-spacing:.02em}
+h1{margin-top:10px;font-size:34px;line-height:1.45;font-weight:900;letter-spacing:.01em}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--mk) 62%)}
+.dek{margin-top:14px;font-size:17px;color:var(--sub);line-height:1.8}
+.meta{margin-top:16px;font-size:13px;color:var(--mute)}
+.tl3{margin-top:28px;border-left:4px solid var(--g);background:var(--gl);border-radius:0 12px 12px 0;padding:18px 20px}
+.tl3 b{display:block;font-size:13px;color:var(--g);letter-spacing:.08em;margin-bottom:6px}
+.tl3 ol{margin-left:1.3em;font-size:16px;line-height:1.75}
+.tl3 li+li{margin-top:6px}
+.tl3 .get{margin-top:12px;padding-top:10px;border-top:1px solid #d3e4da;font-size:14.5px;color:var(--sub)}
+.tl3 .get a{font-weight:700}
+
+/* 場面 */
+.scene{margin-top:40px;font-size:17.5px;line-height:2.05;color:#2a302d}
+.scene .when{display:block;font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.08em;margin-bottom:6px}
+.scene strong{background:linear-gradient(transparent 60%,#ffd3cc 60%)}
+
+/* 本文 */
+.prose p{margin-top:22px}
+.prose strong{font-weight:800}
+.prose .hl{background:linear-gradient(transparent 62%,var(--mk) 62%);font-weight:700}
+h2{margin-top:72px;font-size:25px;line-height:1.5;font-weight:900}
+h2 .n{display:block;font-size:14px;font-weight:900;color:var(--g);letter-spacing:.12em;margin-bottom:4px}
+h3{margin-top:36px;font-size:19px;font-weight:800;line-height:1.6}
+.prose ul,.prose ol{margin:16px 0 0 1.4em}
+.prose li{margin-top:8px}
+.rule{margin-top:22px;padding:16px 18px;border:2px solid var(--g);border-radius:12px;font-weight:700;line-height:1.8}
+.rule small{display:block;font-size:12.5px;color:var(--g);letter-spacing:.1em;font-weight:900}
+.trap{margin-top:22px;padding:14px 18px;border-left:4px solid var(--red);background:#fdf3f1;border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.85}
+.trap b{color:var(--red)}
+
+/* 主役：本物の公告（原本を拡大） */
+.doc{margin:28px -6px 0;background:var(--paper);border:1px solid #ece6d3;border-radius:14px;box-shadow:0 12px 30px rgba(40,35,10,.08);overflow:hidden}
+.doc .top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #efe9d8;font-size:12.5px;color:#7b7255;font-weight:700}
+.doc .top .src{margin-left:auto;font-weight:500;color:var(--mute)}
+.doc .tag{background:var(--g);color:#fff;border-radius:4px;padding:1px 8px;font-size:12px}
+.doc .closed{background:#6f7a75;color:#fff;border-radius:4px;padding:1px 8px;font-size:12px}
+.doc figure{padding:14px 16px 8px}
+.doc figure img{width:100%;height:auto;mix-blend-mode:multiply}
+.doc figure + figure{border-top:1px dashed #e7e0cb}
+.doc figcaption{font-size:13px;color:var(--sub);padding:6px 2px 4px;line-height:1.6}
+.doc figcaption b{color:var(--ink)}
+.doc .foot{padding:10px 16px 12px;font-size:12px;color:var(--mute);border-top:1px solid #efe9d8;line-height:1.6}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:900;margin-right:6px;vertical-align:1px}
+.num.r{background:var(--red)}
+
+/* 締切のものさし */
+.ruler{margin-top:26px;position:relative;padding:8px 0 0}
+.ruler .bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) 0 4%,#cfd8d3 4%)}
+.ruler .pts{display:grid;grid-template-columns:var(--cols);margin-top:10px;font-size:13.5px;line-height:1.5}
+.ruler .pts div{border-left:2px solid #cfd8d3;padding-left:8px}
+.ruler .pts div:first-child{border-color:var(--red)}
+.ruler .pts b{display:block;font-size:17px}
+.ruler .pts div:first-child b{color:var(--red)}
+.ruler .gap{margin-top:12px;font-size:15px;font-weight:700}
+.ruler .gap span{color:var(--red);font-size:22px;font-weight:900}
+
+/* 記入例（架空） */
+.ex{margin-top:26px;border:1.5px dashed #d9a64a;border-radius:14px;background:#fffaf0;padding:16px 16px 14px}
+.ex .h{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:800;color:#93600f}
+.ex .h i{font-style:normal;border:1.5px dashed #d9a64a;border-radius:4px;padding:0 6px;background:#fff}
+.ex table{margin-top:10px}
+
+/* 表 */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;vertical-align:top}
+thead th{font-size:12.5px;color:var(--mute);font-weight:800;border-bottom:2px solid var(--ink);white-space:nowrap}
+tbody th{font-weight:800;white-space:nowrap}
+td.c{text-align:center;white-space:nowrap}
+.mk{display:inline-grid;place-items:center;min-width:28px;height:26px;border-radius:6px;font-weight:900;font-size:14px;padding:0 6px;white-space:nowrap}
+.mk.ok{background:var(--gl);color:var(--g)}.mk.mid{background:#f3eefb;color:#6c4fa6}.mk.ng{background:#fde3df;color:var(--red)}.mk.q{background:#eef0f2;color:#56616b}
+.marks{margin-top:10px;font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 14px}
+.verdict{margin-top:14px;display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:10px;border:1px solid #eadcc0;padding:12px 14px;font-size:15.5px;line-height:1.8}
+.verdict .v{flex:none;background:#6c4fa6;color:#fff;font-weight:900;border-radius:8px;padding:4px 12px;font-size:15px}
+@media(max-width:600px){
+  .ex table.stack thead{display:none}
+  .ex table.stack,.ex table.stack tbody,.ex table.stack tr,.ex table.stack th,.ex table.stack td{display:block;width:100%}
+  .ex table.stack tr{border-top:1px solid #eadcc0;padding:10px 2px;display:grid;grid-template-columns:1fr auto;column-gap:10px}
+  .ex table.stack th{border:none;padding:0;font-size:14.5px;grid-column:1}
+  .ex table.stack td{border:none;padding:2px 0 0;grid-column:1;font-size:14.5px}
+  .ex table.stack td.c{grid-column:2;grid-row:1/span 3;align-self:center}
+  .ex table.stack td.f{color:var(--mute);font-size:13px}
+  .ex table.stack td.f::before{content:"公告：";font-weight:700}
+  .ex table.stack td.k::before{content:"会社：";font-weight:700;color:#93600f}
+}
+
+/* 3つの判定 */
+.three{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.three div{border-radius:12px;padding:14px 14px;border:1px solid var(--line);background:#fff}
+.three h4{font-size:19px;font-weight:900}
+.three p{font-size:14px;line-height:1.7;color:var(--sub);margin-top:4px}
+.three p.k{color:var(--ink);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.three .go h4{color:var(--g)}.three .hold h4{color:#6c4fa6}.three .no h4{color:#6f7a75}
+@media(max-width:600px){.three{grid-template-columns:1fr}}
+
+/* 畳む */
+details{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:#fff}
+summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-left:auto;color:var(--g);font-size:18px}
+details[open] summary::after{content:"－"}
+details > div{padding:0 18px 16px}
+details table{font-size:14px}
+
+/* 使える道具（ごほうび） */
+.tool{margin-top:26px;border-radius:16px;overflow:hidden;border:2px solid var(--g);background:#fff}
+.tool .bar{background:var(--g);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.tool .bar b{font-size:16px;line-height:1.5}
+.tool .bar small{display:block;font-size:12px;opacity:.85;font-weight:500}
+.copybtn{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--g);border:none;border-radius:999px;min-height:44px;padding:0 18px;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.copybtn.done{background:var(--mk);color:var(--ink)}
+.tool .body{padding:6px 18px 16px}
+.tool h4{margin-top:14px;font-size:14px;color:var(--g);font-weight:900}
+.tool ul{list-style:none;margin:6px 0 0}
+.tool li{position:relative;padding:7px 0 7px 32px;font-size:15.5px;line-height:1.65;border-bottom:1px dashed var(--line)}
+.tool li::before{content:"";position:absolute;left:2px;top:10px;width:18px;height:18px;border:2px solid var(--g2);border-radius:4px}
+.tool table{font-size:14px}
+.tool .tw{margin:10px -18px 0;padding:0 18px}
+.tool .after{margin-top:10px}
+.tool .after li{border:none;padding:3px 0 3px 32px}
+.hint{margin-top:8px;font-size:13px;color:var(--mute)}
+
+/* 締めの案内 */
+.cta{margin-top:56px;padding:20px 0 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--sub);line-height:1.9}
+.cta a{font-weight:800}
+.sources{margin-top:40px;font-size:13px;color:var(--mute);line-height:1.8}
+.sources b{display:block;color:var(--sub);margin-bottom:4px}
+.sources ol{margin-left:1.3em}
+.series{margin-top:40px;padding:18px 20px;background:var(--gl);border-radius:14px;font-size:14.5px}
+.series b{display:block;font-size:12.5px;color:var(--g);letter-spacing:.1em;margin-bottom:6px}
+.series a{display:block;font-weight:700;padding:3px 0}
+.ftr{margin-top:64px;background:#10251e;color:#b7c7bf;font-size:13px}
+.ftr .in{max-width:1080px;margin:0 auto;padding:26px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.ftr .brand{color:#fff}
+
+@media(max-width:600px){
+  body{font-size:16.5px}
+  .kicker{margin-top:28px}
+  h1{font-size:27px;line-height:1.5}
+  .dek{font-size:16px}
+  h2{font-size:22px;margin-top:60px}
+  .doc{margin-left:-12px;margin-right:-12px;border-radius:10px}
+  .doc .top .src{display:none}
+  .doc figure{padding:12px 12px 6px}
+  .tool .bar{flex-wrap:wrap}
+  .tool .bar .copybtn{margin-left:0}
+}
+
+/* 記入例の横長の表：スマホでは1件ずつのカード */
+@media(max-width:600px){
+  .ex table.cards thead{display:none}
+  .ex table.cards,.ex table.cards tbody,.ex table.cards tr,.ex table.cards th,.ex table.cards td{display:block;width:100%}
+  .ex table.cards tr{border-top:1px solid #eadcc0;padding:12px 2px}
+  .ex table.cards th{border:none;padding:0 0 4px;font-size:15.5px;white-space:normal}
+  .ex table.cards td{border:none;padding:1px 0;font-size:14px;display:grid;grid-template-columns:92px 1fr;gap:8px}
+  .ex table.cards td::before{content:attr(data-l);color:var(--mute);font-weight:700;font-size:13px}
+}
+.ex table.cards{font-size:13.5px}
+.ex table.cards td.red{color:var(--red);font-weight:800}
+.where{margin-top:18px;display:grid;gap:10px}
+.where div{border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.75}
+.where b{display:block;font-size:15.5px}
+.where small{color:var(--mute)}
+.pair{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair div{border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.75;border:1px solid var(--line)}
+.pair div:last-child{border:2px solid var(--g)}
+.pair b{display:block;font-size:16px;margin-bottom:4px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
+/* 記入例のカードはどの幅でも同じ形（行ごとに欄が違うため） */
+.ex table.cards thead{display:none}
+.ex table.cards,.ex table.cards tbody,.ex table.cards tr,.ex table.cards th,.ex table.cards td{display:block;width:100%;background:transparent}
+.ex table.cards tbody{display:grid;gap:10px;margin-top:4px}
+.ex table.cards tr{background:#fff;border:1px solid #eadcc0;border-radius:10px;padding:12px 14px}
+.ex table.cards th{border:none;padding:0 0 6px;font-size:15.5px;white-space:normal}
+.ex table.cards td{border:none;padding:2px 0;font-size:14px;display:grid;grid-template-columns:100px 1fr;gap:8px}
+.ex table.cards td::before{content:attr(data-l);color:var(--mute);font-weight:700;font-size:13px}
+.doc figure img{max-width:440px}
+@media(max-width:600px){.ruler .pts b{font-size:15px}}
+.doc figure img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+
+/* ===== 最終の仕上げ（2026-12-15）：ロゴ・図・流れ図・書き手 ===== */
+.brand img{width:26px;height:26px;border-radius:6px}
+.hdr .right{display:flex;align-items:center;gap:16px}
+.hdr .by{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mute);font-weight:700}
+.hdr .by img{height:15px;width:auto}
+@media(max-width:600px){.hdr .by span{display:none}.hdr .by img{height:13px}}
+
+/* 最初の画面の図 */
+.herofig{margin-top:26px;border-radius:16px;background:linear-gradient(160deg,#0f2f26,#1e5644);color:#fff;padding:18px 18px 14px;box-shadow:0 14px 34px rgba(15,47,38,.22)}
+.herofig .lab{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:#cfe3d9;flex-wrap:wrap}
+.herofig .lab i{font-style:normal;background:rgba(255,255,255,.14);border-radius:4px;padding:1px 8px;color:#fff}
+.herofig svg{display:block;width:100%;height:auto;margin-top:8px}
+.herofig .cap{font-size:13.5px;line-height:1.7;color:#e3efe9;margin-top:4px}
+.herofig .cap b{color:#ffd84a}
+
+/* 公告の切り抜き：紙の帯として見せる */
+.doc figure{padding:12px 16px 6px}
+.doc figure .clip{background:#fff;border:1px solid #ece4cc;border-radius:6px;padding:8px 6px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.doc figure img{max-width:none;width:100%}
+@media(min-width:601px){.doc figure .clip{max-width:460px}}
+
+/* 3つの決まり／4か所の見取り図 */
+.map{margin-top:26px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px}
+.map a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 12px;background:#fff;transition:border-color .15s,transform .15s}
+.map a:hover{border-color:var(--g);transform:translateY(-1px)}
+.map .ic{width:40px;height:40px;border-radius:12px;background:var(--gl);color:var(--g);display:grid;place-items:center}
+.map .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.map small{display:block;margin-top:10px;font-size:11.5px;font-weight:900;color:var(--g);letter-spacing:.08em}
+.map b{display:block;font-size:15px;line-height:1.5;margin-top:2px}
+.map span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:4px}
+@media(max-width:600px){
+  .map{grid-template-columns:1fr}
+  .map a{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;padding:12px}
+  .map .ic{grid-row:1/span 3}
+  .map small{margin-top:0}
+}
+
+/* 判断の流れ図 */
+.flow2{margin-top:24px;display:grid;gap:0}
+.flow2 .q{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;position:relative;padding-bottom:18px}
+.flow2 .q:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:#cfdcd5}
+.flow2 .n{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px;position:relative;z-index:1}
+.flow2 .n.r{background:var(--red)}
+.flow2 .t{font-weight:800;font-size:16px;line-height:1.5;padding-top:4px}
+.flow2 .t small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.flow2 .br{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip.no{background:#eceeed;color:#59625e}.chip.hold{background:#f1ecfa;color:#6c4fa6}.chip.go{background:var(--g);color:#fff}.chip.mid{background:#fff4d6;color:#8a6110}
+.flow2 .end{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center}
+.flow2 .end .n{background:var(--amb);color:#2b1d05}
+.keep{margin-top:18px;width:100%;font-size:14px}
+.keep th{white-space:nowrap}
+
+/* 書き手 */
+.author{margin-top:44px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fbfcfb}
+.author img{height:26px;width:auto}
+.author p{font-size:13.5px;color:var(--sub);line-height:1.8}
+.author p b{color:var(--ink)}
+@media(max-width:600px){.author{grid-template-columns:1fr}}
+.ftr .dd{height:16px;width:auto;filter:brightness(0) invert(1);opacity:.85}
+
+/* 最終の監査（2026-12-15）を受けた直し */
+.mk.mid{background:#fff4d6;color:#8a6110}
+@media(max-width:600px){.hdr .by span{display:inline}}
+.doc figure img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.mobile-only{display:none}
+@media(max-width:600px){.mobile-only{display:block}}
+@media(max-width:600px){
+  .hdr .in{padding:12px 14px;gap:8px}
+  .brand{font-size:16px;white-space:nowrap;gap:8px}
+  .brand img{width:22px;height:22px}
+  .hdr .right{gap:10px}
+  .hdr .by{font-size:10px;white-space:nowrap}
+  .hdr .lnk{font-size:12.5px;white-space:nowrap}
+  .doc figure{padding:10px 8px 4px}
+  .doc figure .clip{padding:6px 0}
+}
+@media(min-width:601px){.doc figure .clip{max-width:400px}}
+
+/* ===== AI っぽさを消す（2026-12-15）：飾りを減らし、紙の資料に近づける ===== */
+body{line-height:1.85;letter-spacing:.01em}
+h1{font-size:30px;line-height:1.5;font-weight:800}
+h1 em{background:none}
+.dek{font-size:16px}
+.kicker{letter-spacing:.04em}
+h2{font-size:22px;font-weight:800;margin-top:60px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2 .n{display:none}
+h3{font-size:18px}
+.prose .hl{background:none;font-weight:700}
+.herofig{background:#1e5644;border-radius:6px;box-shadow:none;padding:16px 16px 12px}
+.herofig .lab i{border-radius:2px}
+.doc{border-radius:6px;box-shadow:none;margin-left:0;margin-right:0}
+.doc figure .clip{border-radius:2px;box-shadow:none}
+.rule{border-width:0 0 0 3px;border-radius:0;background:#f5f8f6;font-weight:500;padding:12px 16px}
+.rule small{letter-spacing:.04em}
+.trap{border-radius:0;border-left-width:3px}
+.three div,.where div,.pair div,details,.author,.series{border-radius:6px}
+.ex{border-radius:6px}
+.ex table.cards tr{border-radius:4px}
+.tool{border-radius:6px}
+.copybtn{border-radius:4px}
+.flow2 .n{border-radius:4px}
+.chip{border-radius:3px}
+.verdict{border-radius:4px}
+.verdict .v{border-radius:3px}
+.mk{border-radius:3px}
+.toc{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+.toc b{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.toc ol{margin-left:1.4em}
+.toc li{padding:2px 0}
+.toc a{text-decoration:none}
+.lead{margin-top:28px}
+.lead p+p{margin-top:16px}
+.fig-cap{margin-top:8px;font-size:13.5px;color:var(--sub);line-height:1.7}
+table.plain{margin-top:16px;font-size:15px}
+table.plain th{width:8em}
+@media(max-width:600px){
+  h1{font-size:25px}
+  h2{font-size:20px;margin-top:52px}
+  .doc{margin-left:-8px;margin-right:-8px}
+}
+
+/* AI っぽさの監査（2026-12-15）を受けた直し：札と色を減らし、紙面を平らに */
+@media(min-width:601px){.herofig{max-width:460px;margin-left:auto;margin-right:auto}.fig-cap{max-width:460px;margin-left:auto;margin-right:auto}}
+.chip,.chip.no,.chip.hold,.chip.mid,.chip.go{background:none;color:var(--sub);padding:0;font-weight:700;font-size:13px}
+.chip.go{color:var(--g);font-size:15px;font-weight:800}
+.flow2 .br{gap:4px 16px}
+.mk,.mk.ok,.mk.mid,.mk.ng,.mk.q{background:none;color:var(--ink);font-size:16px;min-width:0;padding:0}
+.mk.ng{color:var(--red)}
+.verdict{border:none;border-top:1px solid #eadcc0;border-radius:0;background:none;padding:12px 2px 0}
+.result,.judge{background:none}
+.doc figure img,.doc figure img.line{-webkit-mask-image:none;mask-image:none}
+.doc figure .clip{display:inline-block;max-width:100%;padding:6px 8px}
+.doc figure img.line{height:26px;width:auto;max-width:100%}
+.ex .h i,.doc .tag,.doc .closed{border-radius:0}
+.byline{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub)}
+.series2{margin-top:18px;font-size:14px;color:var(--sub)}
+.series2 a{font-weight:700}
+.three div{border-radius:0}
+/* 2段組の公告（音威子府）の切り抜きは文の途中で切れるので、幅を抑え端だけ薄くする */
+.doc figure img:not(.line){width:100%;max-width:420px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
