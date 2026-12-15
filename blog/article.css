@@ -368,3 +368,35 @@ table.plain th{width:8em}
 /* 長い式がスマホで切れないように（2026-12-15） */
 .prose p.hl:has(code){overflow-x:auto}
 .prose p.hl code{word-break:break-all}
+
+/* 2026-12-15 追加：パンくず・記事ごとの CTA・関連記事・一覧の絞り込み */
+.crumb{margin-top:28px;display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12.5px;color:var(--mute)}
+.crumb a{color:var(--sub);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.crumb+.kicker{margin-top:14px}
+.kicker a{color:inherit;text-decoration:none}
+.meta a{color:inherit}
+.kcta{margin-top:56px;padding:24px 26px;border-radius:14px;background:var(--gl);border:1px solid #d5e8de}
+.kcta-h{font-size:18px;font-weight:800;color:var(--g);line-height:1.5}
+.kcta p{font-size:15px;line-height:1.85;color:var(--ink);margin-top:8px}
+.kcta-b{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.kbtn{display:inline-block;background:var(--amb);color:#2b1d05;font-weight:800;font-size:15.5px;text-decoration:none;border-radius:999px;padding:12px 22px;box-shadow:0 8px 18px rgba(233,162,59,.3)}
+.kbtn:hover{transform:translateY(-1px)}
+.klk{font-size:14px;font-weight:700;color:var(--g)}
+.rel{margin-top:40px}
+.rel h2{font-size:17px;font-weight:800;margin:0;padding:0;border:0}
+.rel ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.rel li a{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;line-height:1.6;background:#fff}
+.rel li a:hover{border-color:var(--g2)}
+.rel li small,.alist small{display:block;font-size:12px;font-weight:700;color:var(--g2)}
+.rel-all{margin-top:12px;font-size:14px}.rel-all a{color:var(--g);font-weight:700}
+.chips{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.chips button:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+.alist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.alist li[hidden]{display:none}
+.alist a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:#fff}
+.alist a:hover{border-color:var(--g2)}
+.alist b{display:block;font-size:16.5px;line-height:1.55;margin-top:2px}
+.alist span{display:block;font-size:13.5px;color:var(--sub);line-height:1.75;margin-top:6px}
+@media(max-width:600px){.kcta{padding:20px 18px}.kbtn{display:block;text-align:center}}

@@ -24,3 +24,33 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
     else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); }
   });
 });
+
+// 3) 計測と一覧の絞り込み（2026-12-15）。氏名・入力内容は送らない
+(function () {
+  var b = document.body, slug = b.getAttribute('data-slug') || '', cat = b.getAttribute('data-cat') || '';
+  var ev = function (name, p) {
+    var q = { page_type: slug ? 'article' : 'blog_index', site: 'kensaku_blog', article_slug: slug, category: cat };
+    for (var k in (p || {})) q[k] = p[k];
+    try { if (window.gtag) gtag('event', name, q); } catch (e) {}
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a,button');
+    if (!a) return;
+    if (a.hasAttribute('data-copy')) ev('template_copy', { template_id: a.getAttribute('data-copy') });
+    if (a.getAttribute('data-ev') === 'article_cta_click') ev('article_cta_click', { cta_position: a.getAttribute('data-pos') || '', cta_type: a.getAttribute('data-type') || '' });
+    var h = a.getAttribute('href') || '';
+    if (/^(\/|\/#.*|\/\?.*|https:\/\/kensaku\.den-den\.jp\/(#.*)?)$/.test(h)) ev('article_to_lp', { cta_position: a.getAttribute('data-pos') || 'link', cta_type: a.getAttribute('data-type') || 'link' });
+  });
+  // 一覧：?cat= で絞り込む。JS が無いときは全部見える
+  var list = document.getElementById('alist');
+  if (!list) return;
+  var btns = document.querySelectorAll('.chips button');
+  var apply = function (c, push) {
+    Array.prototype.forEach.call(list.children, function (li) { li.hidden = !!c && li.getAttribute('data-cat') !== c; });
+    Array.prototype.forEach.call(btns, function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-f') === c ? 'true' : 'false'); });
+    if (push && history.replaceState) history.replaceState(null, '', c ? '?cat=' + c : location.pathname);
+  };
+  Array.prototype.forEach.call(btns, function (x) { x.addEventListener('click', function () { apply(x.getAttribute('data-f'), true); ev('blog_filter', { category: x.getAttribute('data-f') || 'all' }); }); });
+  var c0 = new URLSearchParams(location.search).get('cat') || '';
+  if (c0 && document.querySelector('.chips button[data-f="' + c0.replace(/[^a-z]/g, '') + '"]')) apply(c0, false);
+})();

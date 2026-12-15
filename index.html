@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Kensaku Cloudは、株式会社DENDENが提供する入札公告の自動入力サービス。見つけた公告や発注予定表のファイルを入れるだけで、お使いのExcelの管理表に自動で書き込みます。" />
+    <meta name="description" content="Kensaku Cloudは、株式会社DENDENが提供する入札公告の自動入力サービス。公告や発注予定表のファイルを入れるだけで、工事名・申請期限・入札日などを、いまの管理表と同じ形の表に自動で書き込みます。月額6,980円（税別）。御社の公告1件で無料でお試しいただけます。" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#1e5644" />
     <title>Kensaku Cloud｜入札公告の自動入力サービス</title>
@@ -13,11 +13,20 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kensaku.den-den.jp/">
     <meta property="og:title" content="Kensaku Cloud｜入札公告の自動入力サービス">
-    <meta property="og:description" content="見つけた公告や発注予定表のファイルを入れるだけで、お使いのExcelの管理表に自動で書き込みます。">
+    <meta property="og:description" content="公告や発注予定表のファイルを入れるだけで、工事名・申請期限・入札日などを、いまの管理表と同じ形の表に自動で書き込みます。御社の公告1件で無料でお試しいただけます。">
+    <meta property="og:site_name" content="Kensaku Cloud">
+    <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Kensaku Cloud｜入札公告の自動入力サービス">
-    <meta name="twitter:description" content="見つけた公告や発注予定表のファイルを入れるだけで、お使いのExcelの管理表に自動で書き込みます。">
+    <meta name="twitter:description" content="公告や発注予定表のファイルを入れるだけで、工事名・申請期限・入札日などを、いまの管理表と同じ形の表に自動で書き込みます。">
     <link rel="canonical" href="https://kensaku.den-den.jp/" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[
+      {"@type":"Organization","@id":"https://den-den.jp/#org","name":"株式会社DENDEN","url":"https://den-den.jp/","address":{"@type":"PostalAddress","addressRegion":"北海道","addressLocality":"札幌市北区","addressCountry":"JP"}},
+      {"@type":"WebPage","@id":"https://kensaku.den-den.jp/#page","url":"https://kensaku.den-den.jp/","name":"Kensaku Cloud｜入札公告の自動入力サービス","inLanguage":"ja","publisher":{"@id":"https://den-den.jp/#org"}},
+      {"@type":"Service","name":"Kensaku Cloud","serviceType":"入札公告・発注予定表の管理表への自動入力","provider":{"@id":"https://den-den.jp/#org"},"areaServed":"JP","offers":{"@type":"Offer","price":"6980","priceCurrency":"JPY","description":"月額（税別）・月20ファイルまで"}}
+    ]}
+    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0F3BQCRS3W"></script>
     <script>
@@ -36,6 +45,17 @@
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
         if (a) gtag('event', 'mailto_click', { lead_type: 'kensaku_demo_mail', site: 'kensaku_lp', outreach_code: KC_CODE });
+      });
+      // 計測（2026-12-15）。氏名・メール・電話・入力内容は送らない
+      function kcEv(name, p) {
+        var q = { page_type: 'lp', site: 'kensaku_lp' };
+        if (KC_CODE) q.outreach_code = KC_CODE;
+        for (var k in (p || {})) q[k] = p[k];
+        try { gtag('event', name, q); } catch (e) {}
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-ev]');
+        if (a) kcEv(a.getAttribute('data-ev'), { cta_position: a.getAttribute('data-pos') || '', cta_type: a.getAttribute('data-type') || '' });
       });
     </script>
     <style>
@@ -307,6 +327,100 @@
         .ill{transform:scale(.86);transform-origin:top center;margin-bottom:-40px}
         .row{font-size:15px}
       }
+      /* 2026-12-15 追加 */
+      .btn-o{font-size:14px;padding:9px 16px;border:1.5px solid var(--g7);color:var(--g7);background:#fff}
+      .btn-w{font-size:16px;padding:14px 22px;border:1.5px solid rgba(255,255,255,.55);color:#fff}
+      .btn-a.sm{font-size:15px;padding:12px 20px;box-shadow:0 8px 18px rgba(233,162,59,.3)}
+      .btn-g{font-size:16px;padding:14px 22px;border:1.5px solid var(--g7);color:var(--g7);background:#fff}
+      .hdr .acts{display:flex;gap:10px;align-items:center}
+      .hero .cta .btn-w{background:transparent}
+      .hero .dl{margin-top:16px;font-size:14px;color:#a9c4b7}.hero .dl a{color:#fff}
+      .hero .facts{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#d7e6de}
+      .hero .facts span{display:inline-flex;align-items:center;gap:6px}.hero .facts svg{color:var(--amb)}
+      .ctab{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:22px 26px;border-radius:16px;background:var(--g1);border:1px solid var(--g2)}
+      .ctab p{flex:1 1 280px;font-size:16px;font-weight:700;line-height:1.6}
+      .ctab small{display:block;font-weight:500;font-size:13.5px;color:var(--sub)}
+      .ctab .lk{font-size:14px;color:var(--g7);font-weight:700}
+      .stt{margin-top:32px;width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15.5px}
+      .stt th,.stt td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.65}
+      .stt thead th{background:#f3f6f4;font-size:13px;color:var(--sub);font-weight:700}
+      .stt tr:last-child td{border-bottom:0}
+      .stt td:first-child{font-weight:700;width:34%}
+      .stt td:nth-child(2){width:120px;white-space:nowrap}
+      .stt td small{display:block;color:var(--sub);font-size:13.5px}
+      .lv{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 11px}
+      .lv.s{background:var(--g7);color:#fff}.lv.c{background:var(--amb1);color:#a5650c}.lv.d{background:#e7eefb;color:#2c4f8f}.lv.p{background:#efe7fb;color:#5b3a8f}.lv.k{background:#eef1ef;color:var(--sub)}
+      .lgd2{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--sub)}
+      .calc{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+      .calc .in{padding:26px 28px;display:grid;gap:16px}
+      .calc label{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:12px;font-size:15px;font-weight:700}
+      .calc label small{display:block;font-size:12.5px;font-weight:500;color:var(--mute)}
+      .calc input{font:inherit;font-size:17px;padding:10px 12px;border:1px solid #d6dbd8;border-radius:10px;text-align:right;width:100%;background:var(--bg)}
+      .calc input:focus{outline:2px solid var(--g5);outline-offset:1px;background:#fff}
+      .calc .out{background:linear-gradient(150deg,#163f33 0%,#1e5644 100%);color:#fff;border-radius:16px;padding:26px 28px}
+      .calc dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;font-size:15.5px;color:#dcebe4}
+      .calc dd{text-align:right;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+      .calc dt.big,.calc dd.big{font-size:19px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;margin-top:4px}
+      .calc dd.big{font-size:26px;color:var(--amb)}
+      .calc dd.neg{color:#ffb4a8}
+      .calc .fine{margin-top:16px;font-size:12.5px;color:#a9c4b7;line-height:1.7}
+      .faq{margin-top:28px;display:grid;gap:12px}
+      .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px}
+      .faq summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-size:16.5px;font-weight:800;position:relative}
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+";position:absolute;right:0;top:14px;font-size:24px;color:var(--g6);font-weight:500}
+      .faq details[open] summary::after{content:"−"}
+      .faq summary:focus-visible{outline:2px solid var(--g5);outline-offset:4px;border-radius:6px}
+      .faq .a{padding:0 0 18px;font-size:15.5px;line-height:1.85;color:var(--ink)}
+      .faq .a p+p{margin-top:8px}
+      .trial{background:#fff;border-top:1px solid var(--line);padding:96px 0}
+      .trial .wrap{display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:start}
+      .trial h2{font-size:34px;font-weight:800;line-height:1.45;margin-top:12px}
+      .trial .l{margin-top:14px;font-size:16.5px;color:var(--sub);line-height:1.85}
+      .steps4{margin-top:24px;display:grid;gap:12px;counter-reset:s}
+      .steps4 li{list-style:none;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:15.5px;line-height:1.7}
+      .steps4 li b{display:block;font-size:16px}
+      .steps4 li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--amb1);color:#a5650c;font-weight:800;display:flex;align-items:center;justify-content:center}
+      .trial .alt{margin-top:22px;font-size:14px;color:var(--sub)}.trial .alt a{color:var(--g7);font-weight:700}
+      .kform{background:var(--g0);border:1px solid var(--g2);border-radius:18px;padding:28px;display:grid;gap:14px}
+      .kform label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--sub)}
+      .kform label b{color:#a5650c;background:var(--amb1);font-size:11px;border-radius:4px;padding:1px 6px;margin-left:6px}
+      .kform label i{font-style:normal;color:var(--mute);font-weight:500;margin-left:6px}
+      .kform input,.kform textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:1px solid #d6dbd8;border-radius:10px;background:#fff;width:100%}
+      .kform textarea{min-height:92px;resize:vertical}
+      .kform input:focus,.kform textarea:focus{outline:2px solid var(--g5);outline-offset:1px}
+      .kform [aria-invalid=true]{border-color:var(--red);background:#fff7f6}
+      .kform .err,.lead-form .err{font-size:12.5px;color:var(--red);font-weight:700;min-height:0}
+      .kform button{font:inherit;font-size:16px;font-weight:800;border:0;border-radius:999px;padding:16px;background:var(--amb);color:#2b1d05;cursor:pointer;box-shadow:0 10px 22px rgba(233,162,59,.35)}
+      .kform button[disabled]{opacity:.6;cursor:default}
+      .kform .fine{font-size:12px;color:var(--mute);line-height:1.7}
+      .fmsg{display:none;border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.75}
+      .fmsg.ng{display:block;background:#fff1ef;color:#8f2a1f;border:1px solid #f3c6bf}
+      .fmsg a{color:inherit;font-weight:800}
+      .kdone{display:none;background:var(--g0);border:1px solid var(--g2);border-radius:18px;padding:28px;line-height:1.9;font-size:16px}
+      .kdone b{font-size:18px}
+      .lead-form input[aria-invalid=true]{border-color:var(--red);background:#fff7f6}
+      .sticky{display:none}
+      @media(max-width:900px){
+        .hdr .acts .btn-o{display:none}
+        .hdr .acts{margin-left:auto}
+        .calc,.trial .wrap{grid-template-columns:1fr}
+        .trial{padding:64px 0}.trial h2{font-size:27px}
+        .stt thead{display:none}
+        .stt,.stt tbody,.stt tr,.stt td{display:block;width:auto!important}
+        .stt tr{border-bottom:1px solid var(--line);padding:12px 16px}
+        .stt td{border:0;padding:3px 0}
+        .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(15,47,38,.08);transform:translateY(110%);transition:transform .2s}
+        .sticky.on{transform:none}
+        .sticky .btn-a{flex:1;justify-content:center;font-size:15px;padding:13px 14px}
+        .sticky .lk{font-size:13px;color:var(--g7);font-weight:700;white-space:nowrap}
+        body.has-sticky{padding-bottom:76px}
+      }
+      @media(max-width:480px){
+        .calc label{grid-template-columns:1fr 104px}
+        .ctab{padding:18px}
+        .ctab .btn-a.sm{width:100%;justify-content:center}
+      }
       .blogband{padding:28px 0;border-top:1px solid #e3ebe6}.blogband .bl-h{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 8px}.blogband ul{margin:0;padding-left:1.2em;font-size:15px;line-height:1.9}.blogband a{color:#1e5644}.blogband .bl-all{display:inline-block;margin-top:6px;font-size:13px}
     </style>
   </head>
@@ -336,12 +450,13 @@
     </svg>
     <script>if (/^H/.test(KC_CODE)) document.body.className = 'is-hk';</script>
     <a class="skip-link" href="#main">本文へ移動</a>
+    <div class="sticky" id="sticky" aria-hidden="true"><a class="btn btn-a" href="#trial" data-ev="trial_cta_click" data-pos="sticky" data-type="trial">自社の公告で無料で試す</a><a class="lk" href="#contact" data-ev="material_cta_click" data-pos="sticky" data-type="material">資料</a></div>
 
     <header class="hdr">
       <div class="wrap">
         <a class="brand" href="#top"><i></i>Kensaku Cloud</a>
-        <nav class="nav" aria-label="メインナビゲーション"><a href="#role">役割</a><a href="#example">実際の例</a><a href="#features">できること</a><a href="#how">使い方</a><a href="#price">料金</a><a href="/blog/">入札実務の記事</a></nav>
-        <a class="btn btn-s" href="#contact">資料ダウンロード（無料）</a>
+        <nav class="nav" aria-label="メインナビゲーション"><a href="#example">実際の例</a><a href="#status">提供状況</a><a href="#price">料金</a><a href="#calc">試算</a><a href="#faq">よくあるご質問</a><a href="/blog/">記事</a></nav>
+        <div class="acts"><a class="btn btn-o" href="#contact" data-ev="material_cta_click" data-pos="header" data-type="material">資料（無料）</a><a class="btn btn-s" href="#trial" data-ev="trial_cta_click" data-pos="header" data-type="trial">無料で試す</a></div>
       </div>
     </header>
 
@@ -351,8 +466,10 @@
           <div>
             <div class="tags"><span><span class="hk">北海道の</span>建設会社さま向け</span><span class="b"><span class="hk">e-kensin</span><span class="nhk">入札情報サービス</span> の後工程を自動に</span></div>
             <h1>入札公告の打ち込み、<br>もう、やめませんか。</h1>
-            <p class="lead"><span class="hk">e-kensin</span><span class="nhk">入札情報サービスや発注機関のサイト</span>で見つけた公告を、<b>そのまま入れるだけ</b>。<br>お使いのExcelの管理表に、自動で書き込みます。</p>
-            <div class="cta"><a class="btn btn-a" href="#contact">資料ダウンロード（無料）<svg class="i"><use href="#arrow"/></svg></a><small>会社名とご連絡先の入力だけで、<br>すぐにご覧いただけます。</small></div>
+            <p class="lead">公告のPDFを<b>フォルダに入れるだけ</b>で、工事名・参加申請の期限・入札日などを、いまの管理表と同じ形の表に自動で書き込みます。<br>入札と積算を少人数で回す建設会社向けです。</p>
+            <div class="cta"><a class="btn btn-a" href="#trial" data-ev="trial_cta_click" data-pos="hero" data-type="trial">自社の公告1件で無料で試す<svg class="i"><use href="#arrow"/></svg></a><a class="btn btn-w" href="#example" data-ev="example_cta_click" data-pos="hero" data-type="example">実際の入力結果を見る</a></div>
+            <div class="facts"><span><svg class="i"><use href="#check"/></svg>月額6,980円（税別）</span><span><svg class="i"><use href="#check"/></svg>月20ファイルまで</span><span><svg class="i"><use href="#check"/></svg>使う人数による追加料金なし</span></div>
+            <p class="dl">まずは社内で検討したい方は <a href="#contact" data-ev="material_cta_click" data-pos="hero" data-type="material">資料ダウンロード（無料・9ページ）</a></p>
           </div>
           <div class="ill" aria-hidden="true">
             <div class="pdf"><span class="ty">PDF</span><div class="ln" style="width:70%;margin-top:16px"></div><div class="ln"></div><div class="mk" style="width:60%"></div><div class="ln" style="width:85%"></div><div class="mk" style="width:75%"></div><div class="ln"></div><div class="mk" style="width:50%"></div><div class="ln" style="width:65%"></div></div>
@@ -446,9 +563,10 @@
           <div class="g3">
             <div class="pt card"><span class="ic"><svg class="i"><use href="#search"/></svg></span><div><b>同じ工事の行を探して</b><p>空いていた日程を埋めます。</p></div></div>
             <div class="pt card"><span class="ic"><svg class="i"><use href="#eye"/></svg></span><div><b>変わった所はひと目で</b><p>分かるように表示し、前の値（R7,12）も残せます。</p></div></div>
-            <div class="pt card"><span class="ic"><svg class="i"><use href="#table"/></svg></span><div><b>表の形はそのまま</b><p>新しい行は作りません。</p></div></div>
+            <div class="pt card"><span class="ic"><svg class="i"><use href="#table"/></svg></span><div><b>表の形はそのまま</b><p>表に無い工事は、最後の行の下に足します。似た工事名の行があるときは黄色でお知らせします。</p></div></div>
           </div>
           <p class="note">※ 2026年10月、北海道開発局の実際の公開資料で動かした結果の一部です（列は一部省略、PDFは要点を抜き出して表示）。</p>
+          <div class="ctab"><p>御社の公告でも、同じように書き込めるか確かめませんか。<small>公告のPDFを1件お送りいただければ、書き込んだ表を無料でお返しします。</small></p><a class="btn btn-a sm" href="#trial" data-ev="trial_cta_click" data-pos="after_example" data-type="trial">自社の公告1件で無料で試す<svg class="i"><use href="#arrow"/></svg></a><a class="lk" href="#contact" data-ev="material_cta_click" data-pos="after_example" data-type="material">資料を見る（無料）</a></div>
         </div>
       </section>
 
@@ -488,12 +606,27 @@
         </div>
       </section>
 
-      <section class="sec alt" id="options">
+      <section class="sec alt" id="status">
         <div class="wrap">
-          <div class="hd"><span class="no">06</span>ご希望に応じて</div>
-          <h2 class="t">管理の手間は、<em>ご相談</em>ください。</h2>
-          <div class="more"><svg class="i" style="font-size:24px;color:var(--amb)"><use href="#list"/></svg><span><b>たとえば：</b>提出書類のチェックリスト、配置予定技術者の重なりの確認 など。入札と積算を少人数で回している会社さまの「管理の手間」を、一緒に減らしていきます。</span></div>
-          <p class="note">※ 御社の使い方に合わせて、必要なものだけ設定します。内容・時期はお気軽にご相談ください。</p>
+          <div class="hd"><span class="no">06</span>機能の提供状況</div>
+          <h2 class="t">いま使える機能と、<em>これからの機能</em>。</h2>
+          <p class="desc">ご検討の参考に、2026年12月時点の状況を正直にお示しします。「標準機能」以外は、ご契約の時点では使えない場合があります。</p>
+          <table class="stt">
+            <thead><tr><th>機能</th><th>状況</th><th>内容</th></tr></thead>
+            <tbody>
+              <tr><td>公告・発注予定表の読み取りと、管理表への書き込み</td><td><span class="lv s">標準機能</span></td><td>工事名・申請期間・入札期間・開札日・等級・工期などを、御社の表の決まった列に書き込みます。</td></tr>
+              <tr><td>発注予定表の新しい版との見比べ</td><td><span class="lv s">標準機能</span></td><td>変わった値は赤字にして前の値をメモに残し、新しい版から消えた工事には印を付けます。</td></tr>
+              <tr><td>書き込みのメール通知</td><td><span class="lv d">開発中</span></td><td>書き込んだ内容をメールでお知らせする機能です。いまは社内で試しています。</td></tr>
+              <tr><td>Google カレンダー連携</td><td><span class="lv d">開発中</span></td><td>管理表の締切や開札日を、カレンダーの予定にする機能です。いまは社内の試験用の表で確かめています。</td></tr>
+              <tr><td>提出書類のチェックリスト</td><td><span class="lv c">個別対応</span></td><td>ご相談に応じて対応します。<small>自動の機能ではありません。</small></td></tr>
+              <tr><td>訂正公告の差分の検出</td><td><span class="lv k">検討中</span></td><td>専用の機能はまだありません。</td></tr>
+              <tr><td>開札結果の記録</td><td><span class="lv k">検討中</span></td><td>いまは、公告に書かれた落札者の決定予定日を写すところまでです。</td></tr>
+              <tr><td>参加資格の自動チェック</td><td><span class="lv k">検討中</span></td><td>いまは、公告の等級を写すところまでです。</td></tr>
+              <tr><td>配置予定技術者の重なりの確認</td><td><span class="lv k">検討中</span></td><td>技術者の欄は、御社が書く欄として、こちらからは書き込みません。</td></tr>
+            </tbody>
+          </table>
+          <p class="lgd2"><span><span class="lv s">標準機能</span> ご契約に含まれます</span><span><span class="lv c">個別対応</span> ご相談のうえ対応</span><span><span class="lv d">開発中</span> 作っていて、社内で試しています</span><span><span class="lv k">検討中</span> 作るかどうかを検討しています</span></p>
+          <p class="note">※ 入札と積算を少人数で回している会社さまの「管理の手間」について、ほかにもご要望があればお聞かせください。</p>
         </div>
       </section>
 
@@ -524,18 +657,88 @@
                 <li><svg class="i"><use href="#check"/></svg>使う人数は何人でも同じ料金</li>
                 <li><svg class="i"><use href="#check"/></svg>いまの管理表に合わせる設定つき</li>
                 <li><svg class="i"><use href="#check"/></svg>追加は10ファイルごとに +2,980円</li>
+                <li><svg class="i"><use href="#check"/></svg>初期費用 0円</li>
               </ul>
+              <p style="margin-top:20px;font-size:13px;color:#a9c4b7">表示はすべて税別です。</p>
             </div>
             <div class="tr card">
               <span class="pill a">無料</span>
               <h3>公告を1件送っていただければ、<br>御社の表の形にして、無料でお返しします。</h3>
               <div class="tl">
-                <div><b>1</b>最近の公告のPDFを1件と、管理表（見出しだけでも可）を送る</div>
-                <div><b>2</b>3営業日以内に、書き込んだ表をお返しします</div>
-                <div><b>3</b>気に入っていただけたら、ご契約</div>
+                <div><b>1</b>下のフォームから、無料のお試しを申し込む</div>
+                <div><b>2</b>最近の公告のPDFを1件お送りいただく（管理表の見出しがあれば一緒に）</div>
+                <div><b>3</b>3営業日以内に、書き込んだ表をお返しします</div>
+                <div><b>4</b>気に入っていただけたら、ご契約をご検討ください</div>
               </div>
-              <p class="mail"><svg class="i"><use href="#mail"/></svg>送り先：<a href="mailto:info@den-den.jp?subject=%E7%84%A1%E6%96%99%E3%81%8A%E8%A9%A6%E3%81%97%E5%B8%8C%E6%9C%9B">info@den-den.jp</a></p>
+              <p class="mail"><a class="btn btn-a sm" href="#trial" data-ev="trial_cta_click" data-pos="after_pricing" data-type="trial">無料のお試しを申し込む<svg class="i"><use href="#arrow"/></svg></a></p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="calc">
+        <div class="wrap">
+          <div class="hd"><span class="no">09</span>費用の試算</div>
+          <h2 class="t">御社の場合、<em>いくら</em>になるか。</h2>
+          <p class="desc">数字を変えると、その場で計算し直します。初期値は目安です。</p>
+          <div class="calc">
+            <div class="in card" id="calc-in">
+              <label for="c-files"><span>月に扱うファイルの数<small>公告・予定表のファイル</small></span><input id="c-files" type="number" inputmode="numeric" min="0" max="1000" step="1" value="20"></label>
+              <label for="c-now"><span>いまの1件あたりの作業時間（分）<small>開く・探す・打ち込む・見比べる</small></span><input id="c-now" type="number" inputmode="numeric" min="0" max="600" step="1" value="20"></label>
+              <label for="c-after"><span>導入後の1件あたりの確認時間（分）<small>印の付いた所を確かめる時間</small></span><input id="c-after" type="number" inputmode="numeric" min="0" max="600" step="1" value="5"></label>
+              <label for="c-rate"><span>担当者の時間単価（円）<small>給与・社会保険などを含めた目安</small></span><input id="c-rate" type="number" inputmode="numeric" min="0" max="100000" step="100" value="2500"></label>
+            </div>
+            <div class="out" aria-live="polite">
+              <dl>
+                <dt>月に減る時間</dt><dd id="o-h">5時間</dd>
+                <dt>時間を金額にすると（月）</dt><dd id="o-v">12,500円</dd>
+                <dt>月額の利用料（税別）</dt><dd id="o-fee">6,980円</dd>
+                <dt class="big">月の差し引き</dt><dd class="big" id="o-m">5,520円</dd>
+                <dt>年の差し引き（×12）</dt><dd id="o-y">66,240円</dd>
+              </dl>
+              <p class="fine">※ 入力した数字から計算した試算で、実際の効果を約束するものではありません。利用料は月額6,980円（20ファイルまで）に、20ファイルを超えた分を10ファイルごとに2,980円として足しています。初期費用はかかりません。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec alt" id="faq">
+        <div class="wrap">
+          <div class="hd"><span class="no">10</span>よくあるご質問</div>
+          <h2 class="t">ご検討のときに、<em>よく聞かれること</em>。</h2>
+          <div class="faq"><details><summary>AIが読み間違えたら、どうなりますか。</summary><div class="a"><p>同じ工事を2つの読み取りで別々に読み、食い違った所は原文に戻って読み直します。それでも決めきれない欄は書き込まず、黄色の印とメモでお知らせします。</p><p>それでも読み間違いが無くなるとは言い切れません。入札や申請に使う前に、書き込んだ値を公告の原文で確かめてください。</p></div></details><details><summary>読み取れなかった項目は、どうなりますか。</summary><div class="a"><p>空欄のまま黄色の印を付け、メモに理由を書きます。迷った値を、それらしく埋めることはしません。</p></div></details><details><summary>どこを確かめればよいですか。</summary><div class="a"><p>次の3つです。黄色の印の付いた所（迷った所・似た工事名の行がある所）、赤字の所（前の値から変わった所。前の値はメモに残ります）、締切や開札の日付（申請や入札書の提出に使う前に）。</p></div></details><details><summary>いまのExcelの管理表と同じ形で使えますか。</summary><div class="a"><p>はい。いまの表と同じ列・同じタブ・同じ書き方の表を Google スプレッドシートで用意し、そこに書き込みます。取り消し線などの印も、この表で付けていただきます。Excel の形でダウンロードすることもできます。</p><p>書き込むのは決めた列だけです。技術者・参加するかどうかなど、御社が書く欄には書き込みません。取り消し線を引いた工事の行にも書き込みません。</p></div></details><details><summary>いま使っている入札情報サービスと一緒に使えますか。</summary><div class="a"><p>はい。Kensaku Cloud は公告を集めるサービスではありません。入札情報サービスや発注機関のサイトで見つけた公告を、管理表に書き込む後ろの工程を引き受けます。いまお使いのサービスはそのままお使いください。</p></div></details><details><summary>どんなファイルを入れられますか。</summary><div class="a"><p>入札公告・入札説明書・発注予定表（発注の見通し）の PDF・Excel・Word です。ダウンロードしたまま、加工せずに入れられます。工事名が「別紙のとおり」の公告は、別紙と一緒に読みます。</p></div></details><details><summary>初期費用はかかりますか。</summary><div class="a"><p>かかりません。月額の利用料（6,980円・税別）だけです。</p></div></details><details><summary>月20ファイルを超えたら、料金はどうなりますか。</summary><div class="a"><p>10ファイルごとに 2,980円（税別）が加わります。</p></div></details><details><summary>導入までの流れを教えてください。</summary><div class="a"><p>まず御社の公告1件で無料のお試しをしていただき、気に入っていただけたらご契約です。そのあと、御社の管理表をお預かりして、同じ列・同じタブ・同じ書き方で書き込めるようにこちらで設定します。設定が済んだら、専用のフォルダに公告を入れるだけで使い始められます。</p><p>書き方の違う資料では、最初に調整が必要な場合があります。</p></div></details></div>
+          <p class="note">※ ここに無いご質問（データの扱い・ご契約の条件など）は、お試しや資料のお申し込みのときに、備考欄でお聞かせください。</p>
+          <div class="ctab"><p>ご不明な点は、御社の公告で試しながら確かめられます。<small>申し込みは会社名・お名前・メールアドレスだけです。</small></p><a class="btn btn-a sm" href="#trial" data-ev="trial_cta_click" data-pos="after_faq" data-type="trial">自社の公告1件で無料で試す<svg class="i"><use href="#arrow"/></svg></a><a class="lk" href="#contact" data-ev="material_cta_click" data-pos="after_faq" data-type="material">資料を見る（無料）</a></div>
+        </div>
+      </section>
+
+      <section class="trial" id="trial">
+        <div class="wrap">
+          <div>
+            <div class="hd"><span class="no">無料</span>無料のお試し</div>
+            <h2>御社の公告1件で、<br>書き込んだ表をお返しします。</h2>
+            <p class="l">お試しの費用はかかりません。</p>
+            <ol class="steps4">
+              <li><span><b>無料のお試しを申し込む</b>このページのフォームに、会社名とご連絡先を入れて送ります。</span></li>
+              <li><span><b>公告のPDFを1件お送りいただく</b>送り先をメールでご案内します。管理表の見出しがあれば一緒にお送りください（無くても大丈夫です）。</span></li>
+              <li><span><b>書き込んだ表を受け取る</b>3営業日以内に、管理表の形にしてお返しします。</span></li>
+              <li><span><b>導入をご検討いただく</b>気に入っていただけたら、ご契約の流れをご案内します。</span></li>
+            </ol>
+            <p class="alt">フォームを使わず、メールで公告を直接お送りいただいても大丈夫です：<a href="mailto:masahide-murakami@den-den.jp?subject=%E7%84%A1%E6%96%99%E3%81%8A%E8%A9%A6%E3%81%97%E5%B8%8C%E6%9C%9B">masahide-murakami@den-den.jp</a></p>
+          </div>
+          <div>
+            <form class="kform" id="trial-form" novalidate>
+              <label><span>会社名<b>必須</b></span><input type="text" name="company" autocomplete="organization" required maxlength="100" aria-describedby="e-t-company"><span class="err" id="e-t-company"></span></label>
+              <label><span>お名前<b>必須</b></span><input type="text" name="name" autocomplete="name" required maxlength="60" aria-describedby="e-t-name"><span class="err" id="e-t-name"></span></label>
+              <label><span>メールアドレス<b>必須</b></span><input type="email" name="email" autocomplete="email" required maxlength="120" aria-describedby="e-t-email"><span class="err" id="e-t-email"></span></label>
+              <label><span>電話番号<i>任意</i></span><input type="tel" name="tel" autocomplete="tel" maxlength="40"></label>
+              <label><span>備考<i>任意</i></span><textarea name="note" maxlength="500" placeholder="例：開発局の公告で試したい／管理表は Excel で、タブは発注者ごと"></textarea></label>
+              <input type="hidden" name="trial" value="希望"><input type="hidden" name="kind" value="trial"><input type="hidden" name="code"><input type="hidden" name="page">
+              <div class="fmsg" id="trial-msg" role="alert"></div>
+              <button type="submit">無料のお試しを申し込む</button>
+              <p class="fine">ファイルはこのフォームでは受け取りません。お申し込みのあと、送り先をメールでご案内します。ご入力の情報は、お試しのご案内とご連絡にだけ使います。<a href="https://den-den.jp/privacy">プライバシーポリシー</a></p>
+            </form>
+            <div class="kdone" id="trial-done" role="status" tabindex="-1"><b>お申し込みを受け付けました。</b><br>担当の村上から、1営業日以内に、公告のPDFの送り先をメールでご案内します。</div>
           </div>
         </div>
       </section>
@@ -566,16 +769,17 @@
             <div class="hd"><span class="no">資料</span>資料ダウンロード（無料）</div>
             <h2>公告が、管理表の1行に<br>なるまでを、資料で。</h2>
             <p class="l">このページの内容を、9ページの資料にまとめています。<br>社内でのご検討にお使いください。</p>
-            <p class="sub">すぐに試したい方は、公告を1件 <a href="mailto:info@den-den.jp?subject=%E7%84%A1%E6%96%99%E3%81%8A%E8%A9%A6%E3%81%97%E5%B8%8C%E6%9C%9B">info@den-den.jp</a> へお送りください。</p>
+            <p class="sub">すぐに試したい方は、<a href="#trial" data-ev="trial_cta_click" data-pos="material_section" data-type="trial">無料のお試し</a>からお申し込みください。</p>
           </div>
           <div>
             <form class="lead-form" id="lead-form" novalidate>
-              <label><span>会社名<b>必須</b></span><input type="text" name="company" autocomplete="organization" required /></label>
-              <label><span>お名前<b>必須</b></span><input type="text" name="name" autocomplete="name" required /></label>
-              <label><span>メールアドレス<b>必須</b></span><input type="email" name="email" autocomplete="email" required /></label>
-              <label><span>電話番号</span><input type="tel" name="tel" autocomplete="tel" /></label>
+              <label><span>会社名<b>必須</b></span><input type="text" name="company" autocomplete="organization" required maxlength="100" /><span class="err"></span></label>
+              <label><span>お名前<b>必須</b></span><input type="text" name="name" autocomplete="name" required maxlength="60" /><span class="err"></span></label>
+              <label><span>メールアドレス<b>必須</b></span><input type="email" name="email" autocomplete="email" required maxlength="120" /><span class="err"></span></label>
+              <label><span>電話番号</span><input type="tel" name="tel" autocomplete="tel" maxlength="40" /></label>
               <label class="check"><input type="checkbox" name="trial" value="希望" />自社の管理表で、無料のお試しも希望する</label>
               <input type="hidden" name="code" /><input type="hidden" name="page" />
+              <div class="fmsg" id="lead-msg" role="alert"></div>
               <button type="submit">資料をダウンロードする（無料）</button>
               <p class="fine">ご入力の情報は、資料のご案内とご連絡にだけ使います。<a href="https://den-den.jp/privacy">プライバシーポリシー</a></p>
             </form>
@@ -586,19 +790,96 @@
       <script>
         (function () {
           var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxZrQVb0y7IkLHm32roh01Lq--dsbiGI1smdKauJ6gCID1WZkBMmWIeYTGK4ebiaem3/exec'; // Apps Script「Kensaku LP 資料ダウンロード受付」
-          var f = document.getElementById('lead-form'), done = document.getElementById('lead-done');
-          f.code.value = KC_CODE; f.page.value = location.href;
-          f.addEventListener('submit', function (e) {
-            e.preventDefault();
-            if (!f.company.value.trim() || !f.name.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) { f.reportValidity && f.reportValidity(); alert('会社名・お名前・メールアドレスをご確認ください。'); return; }
-            var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = '送信中…';
-            var body = new URLSearchParams(new FormData(f));
-            var finish = function () {
-              gtag('event', 'generate_lead', { lead_type: 'kensaku_download', site: 'kensaku_lp', outreach_code: KC_CODE, trial: f.trial.checked ? 'yes' : 'no' });
-              f.style.display = 'none'; done.style.display = 'block';
-            };
-            fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body }).then(finish, function () { btn.disabled = false; btn.textContent = '資料をダウンロードする（無料）'; alert('送信できませんでした。お手数ですが info@den-den.jp へご連絡ください。'); });
-          });
+          var MAIL = 'masahide-murakami@den-den.jp';
+          var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+          // 必須の欄を確かめ、誤りは欄の下に出す（alert は使わない）
+          function check(f) {
+            var bad = null;
+            [['company', '会社名を入れてください。'], ['name', 'お名前を入れてください。'], ['email', 'メールアドレスを入れてください。']].forEach(function (x) {
+              var el = f[x[0]], v = el.value.trim(), msg = '';
+              if (!v) msg = x[1]; else if (x[0] === 'email' && !EMAIL_RE.test(v)) msg = 'メールアドレスの形をご確認ください。';
+              el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+              var e = el.parentNode.querySelector('.err'); if (e) e.textContent = msg;
+              if (msg && !bad) bad = el;
+            });
+            if (bad) bad.focus();
+            return !bad;
+          }
+          // 送って、受付の返事が ok のときだけ成功にする
+          function send(f, onOk, onNg) {
+            var ctl = window.AbortController ? new AbortController() : null;
+            var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+            fetch(FORM_ENDPOINT, { method: 'POST', body: new URLSearchParams(new FormData(f)), signal: ctl ? ctl.signal : undefined })
+              .then(function (r) { return r.text(); })
+              .then(function (t) { clearTimeout(timer); if (String(t).trim() === 'ok') onOk(); else onNg('ng'); },
+                    function (err) { clearTimeout(timer); onNg(err && err.name === 'AbortError' ? 'timeout' : 'network'); });
+          }
+          function setup(f, o) {
+            if (!f) return;
+            f.code.value = KC_CODE; f.page.value = location.href;
+            var busy = false, started = false, btn = f.querySelector('button'), label = btn.textContent, msg = document.getElementById(o.msg);
+            f.addEventListener('focusin', function () { if (!started) { started = true; if (o.start) kcEv(o.start, { form: o.kind }); } });
+            f.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.setAttribute('aria-invalid', 'false'); var er = e.target.parentNode.querySelector('.err'); if (er) er.textContent = ''; } });
+            f.addEventListener('submit', function (e) {
+              e.preventDefault();
+              if (busy) return;                       // 二重送信を止める
+              msg.className = 'fmsg'; msg.innerHTML = '';
+              if (!check(f)) return;
+              busy = true; btn.disabled = true; btn.textContent = '送信中…';
+              send(f, function () {
+                kcEv(o.ok, { form: o.kind });
+                gtag('event', 'generate_lead', { lead_type: o.lead, site: 'kensaku_lp', outreach_code: KC_CODE, trial: f.trial && (f.trial.checked || f.trial.type === 'hidden') ? 'yes' : 'no' });
+                f.style.display = 'none'; var d = document.getElementById(o.done); d.style.display = 'block'; if (d.focus) d.focus();
+              }, function (why) {
+                kcEv(o.ng, { form: o.kind, reason: why });
+                busy = false; btn.disabled = false; btn.textContent = label;
+                msg.className = 'fmsg ng';
+                msg.innerHTML = (why === 'timeout' ? '通信に時間がかかっています。送れていない可能性があります。' : '送信できませんでした。') +
+                  'お手数ですが、もう一度お試しいただくか、<a href="mailto:' + MAIL + '">' + MAIL + '</a> へメールでご連絡ください。';
+              });
+            });
+          }
+          setup(document.getElementById('lead-form'), { kind: 'material', lead: 'kensaku_download', msg: 'lead-msg', done: 'lead-done', ok: 'material_download_success', ng: 'material_form_submit_error' });
+          setup(document.getElementById('trial-form'), { kind: 'trial', lead: 'kensaku_trial', msg: 'trial-msg', done: 'trial-done', start: 'trial_form_start', ok: 'trial_form_submit_success', ng: 'trial_form_submit_error' });
+
+          // 費用の試算
+          var fee = function (n) { return 6980 + Math.ceil(Math.max(0, n - 20) / 10) * 2980; };
+          var yen = function (v) { return (v < 0 ? '−' : '') + Math.abs(Math.round(v)).toLocaleString('ja-JP') + '円'; };
+          var num = function (id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; };
+          var calcUsed = false;
+          function calc() {
+            var n = Math.floor(num('c-files')), h = n * (num('c-now') - num('c-after')) / 60, v = h * num('c-rate'), f = fee(n), m = v - f;
+            document.getElementById('o-h').textContent = (h < 0 ? '−' : '') + (Math.round(Math.abs(h) * 10) / 10).toLocaleString('ja-JP') + '時間';
+            document.getElementById('o-v').textContent = yen(v);
+            document.getElementById('o-fee').textContent = yen(f);
+            var om = document.getElementById('o-m'), oy = document.getElementById('o-y');
+            om.textContent = yen(m); oy.textContent = yen(m * 12);
+            om.classList.toggle('neg', m < 0); oy.classList.toggle('neg', m < 0);
+          }
+          var ci = document.getElementById('calc-in');
+          if (ci) { ci.addEventListener('input', function () { calc(); if (!calcUsed) { calcUsed = true; kcEv('calculator_use', { cta_position: 'calc' }); } }); calc(); }
+
+          // 見られたかの計測（1回だけ）と、スマホの固定 CTA
+          if ('IntersectionObserver' in window) {
+            [['example', 'example_view'], ['price', 'pricing_view'], ['status', 'status_view'], ['faq', 'faq_view']].forEach(function (x) {
+              var el = document.getElementById(x[0]); if (!el) return;
+              var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { kcEv(x[1]); io.disconnect(); } }, { threshold: 0.35 });
+              io.observe(el);
+            });
+            var bar = document.getElementById('sticky'), hide = {};
+            if (bar) {
+              document.body.classList.add('has-sticky');
+              var upd = function () { var h = false; for (var k in hide) if (hide[k]) h = true; bar.classList.toggle('on', !h); bar.setAttribute('aria-hidden', h ? 'true' : 'false'); };
+              ['top', 'trial', 'contact'].forEach(function (id) {
+                var el = document.getElementById(id); if (!el) return;
+                hide[id] = id === 'top';
+                new IntersectionObserver(function (es) { hide[id] = es[0].isIntersecting; upd(); }).observe(el);
+              });
+              var ft = document.querySelector('.ftr');
+              if (ft) new IntersectionObserver(function (es) { hide.ftr = es[0].isIntersecting; upd(); }).observe(ft);
+              upd();
+            }
+          }
         })();
       </script>
     </main>
