@@ -364,3 +364,7 @@ table.plain th{width:8em}
   .ex table.stack.cal td[data-l="通知"]{white-space:nowrap}
 }
 @media(min-width:601px){.ex table.stack.cal{table-layout:fixed;width:100%}.ex table.stack.cal th{white-space:normal}.ex table.stack.cal thead th:nth-child(1){width:27%}.ex table.stack.cal thead th:nth-child(2){width:19%}.ex table.stack.cal thead th:nth-child(3){width:14%}.ex table.stack.cal td{font-size:14px}}
+
+/* 長い式がスマホで切れないように（2026-12-15） */
+.prose p.hl:has(code){overflow-x:auto}
+.prose p.hl code{word-break:break-all}
