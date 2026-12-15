@@ -24,7 +24,7 @@
     {"@context":"https://schema.org","@graph":[
       {"@type":"Organization","@id":"https://den-den.jp/#org","name":"株式会社DENDEN","url":"https://den-den.jp/","address":{"@type":"PostalAddress","addressRegion":"北海道","addressLocality":"札幌市北区","addressCountry":"JP"}},
       {"@type":"WebPage","@id":"https://kensaku.den-den.jp/#page","url":"https://kensaku.den-den.jp/","name":"Kensaku Cloud｜入札公告の自動入力サービス","inLanguage":"ja","publisher":{"@id":"https://den-den.jp/#org"}},
-      {"@type":"Service","name":"Kensaku Cloud","serviceType":"入札公告・発注予定表の管理表への自動入力","provider":{"@id":"https://den-den.jp/#org"},"areaServed":"JP","offers":{"@type":"Offer","price":"6980","priceCurrency":"JPY","description":"月額（税別）・月20ファイルまで"}}
+      {"@type":"Service","name":"Kensaku Cloud","serviceType":"入札公告・発注予定表の管理表への自動入力","provider":{"@id":"https://den-den.jp/#org"},"areaServed":"JP","offers":{"@type":"Offer","price":"6980","priceCurrency":"JPY","description":"月額（税別）・初期費用0円。扱うファイル数に応じて追加料金あり"}}
     ]}
     </script>
     <!-- Google tag (gtag.js) -->
@@ -250,6 +250,7 @@
       .pc ul{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:14px}
       .pc li{display:flex;align-items:center;gap:10px;font-size:17px;color:#e3efe9}
       .pc li svg{color:var(--amb);font-size:18px}
+      .pdet{margin-top:22px;font-size:13px;color:#a9c4b7}.pdet summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.pdet p{margin-top:8px;line-height:1.8;color:#cfe3da}
       .tr{padding:30px 32px;border:2px solid var(--amb);display:flex;flex-direction:column}
       .tr .pill{align-self:flex-start}
       .tr h3{font-size:23px;font-weight:800;line-height:1.5;margin-top:10px}
@@ -358,11 +359,19 @@
       .calc input{font:inherit;font-size:17px;padding:10px 12px;border:1px solid #d6dbd8;border-radius:10px;text-align:right;width:100%;background:var(--bg)}
       .calc input:focus{outline:2px solid var(--g5);outline-offset:1px;background:#fff}
       .calc .out{background:linear-gradient(150deg,#163f33 0%,#1e5644 100%);color:#fff;border-radius:16px;padding:26px 28px}
-      .calc dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;font-size:15.5px;color:#dcebe4}
-      .calc dd{text-align:right;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
-      .calc dt.big,.calc dd.big{font-size:19px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;margin-top:4px}
-      .calc dd.big{font-size:26px;color:var(--amb)}
-      .calc dd.neg{color:#ffb4a8}
+      .calc .ohint{font-size:16px;line-height:1.8;color:#dcebe4;padding:28px 0}
+      .calc .ol{font-size:15px;font-weight:700;color:#a9d3c0}
+      .calc .obig{font-size:44px;font-weight:800;color:var(--amb);line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+      .calc .obig.neg{color:#ffb4a8}
+      .calc .oyr{font-size:15px;color:#dcebe4;margin-top:6px}.calc .oyr b{color:#fff;font-size:18px}
+      .calc .cmp{margin-top:20px;display:grid;gap:10px;border-top:1px solid rgba(255,255,255,.2);padding-top:16px}
+      .calc .crow{display:grid;grid-template-columns:118px 1fr auto;align-items:center;gap:10px;font-size:14px;color:#dcebe4}
+      .calc .crow b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+      .calc .bar{height:12px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden}
+      .calc .bar i{display:block;height:100%;background:#9fb8ad;border-radius:6px;transition:width .2s}
+      .calc .crow.kc .bar i{background:var(--amb)}
+      .calc .obd,.calc .otm{font-size:13px;color:#a9c4b7;margin-top:8px}.calc .otm b{color:#fff;margin:0 2px}
+      .calc .oneg{font-size:13.5px;color:#ffb4a8;margin-top:8px}
       .calc .fine{margin-top:16px;font-size:12.5px;color:#a9c4b7;line-height:1.7}
       .faq{margin-top:28px;display:grid;gap:12px}
       .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px}
@@ -418,6 +427,7 @@
       }
       @media(max-width:480px){
         .calc label{grid-template-columns:1fr 104px}
+        .calc .crow{grid-template-columns:auto 1fr auto;font-size:13px}.calc .crow .nm{white-space:nowrap}.calc .obig{font-size:36px}
         .ctab{padding:18px}
         .ctab .btn-a.sm{width:100%;justify-content:center}
       }
@@ -468,7 +478,7 @@
             <h1>入札公告の打ち込み、<br>もう、やめませんか。</h1>
             <p class="lead">公告のPDFを<b>フォルダに入れるだけ</b>で、工事名・参加申請の期限・入札日などを、いまの管理表と同じ形の表に自動で書き込みます。<br>入札と積算を少人数で回す建設会社向けです。</p>
             <div class="cta"><a class="btn btn-a" href="#trial" data-ev="trial_cta_click" data-pos="hero" data-type="trial">自社の公告1件で無料で試す<svg class="i"><use href="#arrow"/></svg></a><a class="btn btn-w" href="#example" data-ev="example_cta_click" data-pos="hero" data-type="example">実際の入力結果を見る</a></div>
-            <div class="facts"><span><svg class="i"><use href="#check"/></svg>月額6,980円（税別）</span><span><svg class="i"><use href="#check"/></svg>月20ファイルまで</span><span><svg class="i"><use href="#check"/></svg>使う人数による追加料金なし</span></div>
+            <div class="facts"><span><svg class="i"><use href="#check"/></svg>月額6,980円（税別）</span><span><svg class="i"><use href="#check"/></svg>初期費用 0円</span><span><svg class="i"><use href="#check"/></svg>使う人数による追加料金なし</span></div>
             <p class="dl">まずは社内で検討したい方は <a href="#contact" data-ev="material_cta_click" data-pos="hero" data-type="material">資料ダウンロード（無料・9ページ）</a></p>
           </div>
           <div class="ill" aria-hidden="true">
@@ -647,13 +657,12 @@
               <p class="l">月額</p>
               <p class="p">6,980<small>円（税別）</small></p>
               <ul>
-                <li><svg class="i"><use href="#check"/></svg>月20ファイルまで</li>
                 <li><svg class="i"><use href="#check"/></svg>使う人数は何人でも同じ料金</li>
                 <li><svg class="i"><use href="#check"/></svg>いまの管理表に合わせる設定つき</li>
-                <li><svg class="i"><use href="#check"/></svg>追加は10ファイルごとに +2,980円</li>
                 <li><svg class="i"><use href="#check"/></svg>初期費用 0円</li>
               </ul>
-              <p style="margin-top:20px;font-size:13px;color:#a9c4b7">表示はすべて税別です。</p>
+              <details class="pdet"><summary>料金の詳しい条件</summary><p>月額6,980円で、月20ファイルまで扱えます。超えた月は、10ファイルごとに 2,980円が加わります。</p></details>
+              <p style="margin-top:14px;font-size:13px;color:#a9c4b7">表示はすべて税別です。</p>
             </div>
             <div class="tr card">
               <span class="pill a">無料</span>
@@ -672,25 +681,31 @@
 
       <section class="sec" id="calc">
         <div class="wrap">
-          <div class="hd"><span class="no">09</span>費用の試算</div>
-          <h2 class="t">御社の場合、<em>いくら</em>になるか。</h2>
-          <p class="desc">数字を変えると、その場で計算し直します。初期値は目安です。</p>
+          <div class="hd"><span class="no">09</span>減らせる費用の試算</div>
+          <h2 class="t">御社の場合、<em>どれだけ減るか</em>。</h2>
+          <p class="desc">御社の数字を入れてください。いま公告の転記にかかっている費用と、Kensaku Cloud を使ったときの費用を並べて、減る額を出します。</p>
           <div class="calc">
             <div class="in card" id="calc-in">
-              <label for="c-files"><span>月に扱うファイルの数<small>公告・予定表のファイル</small></span><input id="c-files" type="number" inputmode="numeric" min="0" max="1000" step="1" value="20"></label>
-              <label for="c-now"><span>いまの1件あたりの作業時間（分）<small>開く・探す・打ち込む・見比べる</small></span><input id="c-now" type="number" inputmode="numeric" min="0" max="600" step="1" value="20"></label>
-              <label for="c-after"><span>導入後の1件あたりの確認時間（分）<small>印の付いた所を確かめる時間</small></span><input id="c-after" type="number" inputmode="numeric" min="0" max="600" step="1" value="5"></label>
+              <label for="c-files"><span>月に扱うファイルの数<small>公告・予定表のファイル。おおよそで構いません</small></span><input id="c-files" type="number" inputmode="numeric" min="0" max="1000" step="1" placeholder="例：30"></label>
+              <label for="c-now"><span>いま、1件の転記にかかる時間（分）<small>開く・探す・打ち込む・見比べる</small></span><input id="c-now" type="number" inputmode="numeric" min="0" max="600" step="1" value="20"></label>
+              <label for="c-after"><span>使い始めてからの1件の確認時間（分）<small>印の付いた所を確かめる時間</small></span><input id="c-after" type="number" inputmode="numeric" min="0" max="600" step="1" value="5"></label>
               <label for="c-rate"><span>担当者の時間単価（円）<small>給与・社会保険などを含めた目安</small></span><input id="c-rate" type="number" inputmode="numeric" min="0" max="100000" step="100" value="2500"></label>
             </div>
             <div class="out" aria-live="polite">
-              <dl>
-                <dt>月に減る時間</dt><dd id="o-h">5時間</dd>
-                <dt>時間を金額にすると（月）</dt><dd id="o-v">12,500円</dd>
-                <dt>月額の利用料（税別）</dt><dd id="o-fee">6,980円</dd>
-                <dt class="big">月の差し引き</dt><dd class="big" id="o-m">5,520円</dd>
-                <dt>年の差し引き（×12）</dt><dd id="o-y">66,240円</dd>
-              </dl>
-              <p class="fine">※ 入力した数字から計算した試算で、実際の効果を約束するものではありません。利用料は月額6,980円（20ファイルまで）に、20ファイルを超えた分を10ファイルごとに2,980円として足しています。初期費用はかかりません。</p>
+              <p class="ohint" id="o-hint">「月に扱うファイルの数」と、いまの時間・時間単価を入れると、計算します。</p>
+              <div class="ores" id="o-res" hidden>
+                <p class="ol" id="o-ml">月に減る費用</p>
+                <p class="obig" id="o-m">—</p>
+                <p class="oyr">年間で <b id="o-y">—</b></p>
+                <div class="cmp">
+                  <div class="crow"><span class="nm">いま（手作業）</span><span class="bar"><i id="b-now"></i></span><b id="o-now">—</b></div>
+                  <div class="crow kc"><span class="nm">Kensaku Cloud</span><span class="bar"><i id="b-kc"></i></span><b id="o-kc">—</b></div>
+                </div>
+                <p class="obd" id="o-bd"></p>
+                <p class="otm">転記・確認にかかる時間は 月<b id="o-tnow">—</b> → <b id="o-tkc">—</b></p>
+                <p class="oneg" id="o-neg" hidden>この条件では、手作業のほうが費用が少なくなります。</p>
+              </div>
+              <p class="fine">※ 入力した数字から計算した目安で、効果を約束するものではありません。Kensaku Cloud の費用は、確認にかかる時間と利用料（ファイル数に応じた追加料金を含む・税別）の合計です。初期費用はかかりません。</p>
             </div>
           </div>
         </div>
@@ -700,7 +715,7 @@
         <div class="wrap">
           <div class="hd"><span class="no">10</span>よくあるご質問</div>
           <h2 class="t">ご検討のときに、<em>よく聞かれること</em>。</h2>
-          <div class="faq"><details><summary>AIが読み間違えたら、どうなりますか。</summary><div class="a"><p>同じ工事を2つの読み取りで別々に読み、食い違った所は原文に戻って読み直します。それでも決めきれない欄は書き込まず、黄色の印とメモでお知らせします。</p><p>それでも読み間違いが無くなるとは言い切れません。入札や申請に使う前に、書き込んだ値を公告の原文で確かめてください。</p></div></details><details><summary>読み取れなかった項目は、どうなりますか。</summary><div class="a"><p>空欄のまま黄色の印を付け、メモに理由を書きます。迷った値を、それらしく埋めることはしません。</p></div></details><details><summary>どこを確かめればよいですか。</summary><div class="a"><p>次の3つです。黄色の印の付いた所（迷った所・似た工事名の行がある所）、赤字の所（前の値から変わった所。前の値はメモに残ります）、締切や開札の日付（申請や入札書の提出に使う前に）。</p></div></details><details><summary>いまのExcelの管理表と同じ形で使えますか。</summary><div class="a"><p>はい。いまの表と同じ列・同じタブ・同じ書き方の表を Google スプレッドシートで用意し、そこに書き込みます。取り消し線などの印も、この表で付けていただきます。Excel の形でダウンロードすることもできます。</p><p>書き込むのは決めた列だけです。技術者・参加するかどうかなど、御社が書く欄には書き込みません。取り消し線を引いた工事の行にも書き込みません。</p></div></details><details><summary>いま使っている入札情報サービスと一緒に使えますか。</summary><div class="a"><p>はい。Kensaku Cloud は公告を集めるサービスではありません。入札情報サービスや発注機関のサイトで見つけた公告を、管理表に書き込む後ろの工程を引き受けます。いまお使いのサービスはそのままお使いください。</p></div></details><details><summary>どんなファイルを入れられますか。</summary><div class="a"><p>入札公告・入札説明書・発注予定表（発注の見通し）の PDF・Excel・Word です。ダウンロードしたまま、加工せずに入れられます。工事名が「別紙のとおり」の公告は、別紙と一緒に読みます。</p></div></details><details><summary>初期費用はかかりますか。</summary><div class="a"><p>かかりません。月額の利用料（6,980円・税別）だけです。</p></div></details><details><summary>月20ファイルを超えたら、料金はどうなりますか。</summary><div class="a"><p>10ファイルごとに 2,980円（税別）が加わります。</p></div></details><details><summary>導入までの流れを教えてください。</summary><div class="a"><p>まず御社の公告1件で無料のお試しをしていただき、気に入っていただけたらご契約です。そのあと、御社の管理表をお預かりして、同じ列・同じタブ・同じ書き方で書き込めるようにこちらで設定します。設定が済んだら、専用のフォルダに公告を入れるだけで使い始められます。</p><p>書き方の違う資料では、最初に調整が必要な場合があります。</p></div></details></div>
+          <div class="faq"><details><summary>AIが読み間違えたら、どうなりますか。</summary><div class="a"><p>同じ工事を2つの読み取りで別々に読み、食い違った所は原文に戻って読み直します。それでも決めきれない欄は書き込まず、黄色の印とメモでお知らせします。</p><p>それでも読み間違いが無くなるとは言い切れません。入札や申請に使う前に、書き込んだ値を公告の原文で確かめてください。</p></div></details><details><summary>読み取れなかった項目は、どうなりますか。</summary><div class="a"><p>空欄のまま黄色の印を付け、メモに理由を書きます。迷った値を、それらしく埋めることはしません。</p></div></details><details><summary>どこを確かめればよいですか。</summary><div class="a"><p>次の3つです。黄色の印の付いた所（迷った所・似た工事名の行がある所）、赤字の所（前の値から変わった所。前の値はメモに残ります）、締切や開札の日付（申請や入札書の提出に使う前に）。</p></div></details><details><summary>いまのExcelの管理表と同じ形で使えますか。</summary><div class="a"><p>はい。いまの表と同じ列・同じタブ・同じ書き方の表を Google スプレッドシートで用意し、そこに書き込みます。取り消し線などの印も、この表で付けていただきます。Excel の形でダウンロードすることもできます。</p><p>書き込むのは決めた列だけです。技術者・参加するかどうかなど、御社が書く欄には書き込みません。取り消し線を引いた工事の行にも書き込みません。</p></div></details><details><summary>いま使っている入札情報サービスと一緒に使えますか。</summary><div class="a"><p>はい。Kensaku Cloud は公告を集めるサービスではありません。入札情報サービスや発注機関のサイトで見つけた公告を、管理表に書き込む後ろの工程を引き受けます。いまお使いのサービスはそのままお使いください。</p></div></details><details><summary>どんなファイルを入れられますか。</summary><div class="a"><p>入札公告・入札説明書・発注予定表（発注の見通し）の PDF・Excel・Word です。ダウンロードしたまま、加工せずに入れられます。工事名が「別紙のとおり」の公告は、別紙と一緒に読みます。</p></div></details><details><summary>初期費用はかかりますか。</summary><div class="a"><p>かかりません。費用は月額の利用料（6,980円・税別、月20ファイルまで）です。</p></div></details><details><summary>扱うファイルが多い月は、料金が変わりますか。</summary><div class="a"><p>月20ファイルまでは月額6,980円のままです。超えた月は、10ファイルごとに 2,980円（税別）が加わります。</p></div></details><details><summary>導入までの流れを教えてください。</summary><div class="a"><p>まず御社の公告1件で無料のお試しをしていただき、気に入っていただけたらご契約です。そのあと、御社の管理表をお預かりして、同じ列・同じタブ・同じ書き方で書き込めるようにこちらで設定します。設定が済んだら、専用のフォルダに公告を入れるだけで使い始められます。</p><p>書き方の違う資料では、最初に調整が必要な場合があります。</p></div></details></div>
           <p class="note">※ ここに無いご質問（データの扱い・ご契約の条件など）は、お試しや資料のお申し込みのときに、備考欄でお聞かせください。</p>
           <div class="ctab"><p>ご不明な点は、御社の公告で試しながら確かめられます。<small>申し込みは会社名・お名前・メールアドレスだけです。</small></p><a class="btn btn-a sm" href="#trial" data-ev="trial_cta_click" data-pos="after_faq" data-type="trial">自社の公告1件で無料で試す<svg class="i"><use href="#arrow"/></svg></a><a class="lk" href="#contact" data-ev="material_cta_click" data-pos="after_faq" data-type="material">資料を見る（無料）</a></div>
         </div>
@@ -839,16 +854,27 @@
           // 費用の試算
           var fee = function (n) { return 6980 + Math.ceil(Math.max(0, n - 20) / 10) * 2980; };
           var yen = function (v) { return (v < 0 ? '−' : '') + Math.abs(Math.round(v)).toLocaleString('ja-JP') + '円'; };
-          var num = function (id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; };
+          var hrs = function (v) { return (Math.round(v * 10) / 10).toLocaleString('ja-JP') + '時間'; };
+          var num = function (id) { var el = document.getElementById(id), v = parseFloat(el.value), mx = parseFloat(el.max); return isFinite(v) && v > 0 ? (isFinite(mx) ? Math.min(v, mx) : v) : 0; };
+          var setT = function (id, t) { document.getElementById(id).textContent = t; };
           var calcUsed = false;
           function calc() {
-            var n = Math.floor(num('c-files')), h = n * (num('c-now') - num('c-after')) / 60, v = h * num('c-rate'), f = fee(n), m = v - f;
-            document.getElementById('o-h').textContent = (h < 0 ? '−' : '') + (Math.round(Math.abs(h) * 10) / 10).toLocaleString('ja-JP') + '時間';
-            document.getElementById('o-v').textContent = yen(v);
-            document.getElementById('o-fee').textContent = yen(f);
-            var om = document.getElementById('o-m'), oy = document.getElementById('o-y');
-            om.textContent = yen(m); oy.textContent = yen(m * 12);
-            om.classList.toggle('neg', m < 0); oy.classList.toggle('neg', m < 0);
+            var n = Math.floor(num('c-files')), rate = num('c-rate');
+            var has = n > 0 && rate > 0 && num('c-now') > 0;
+            document.getElementById('o-hint').hidden = has; document.getElementById('o-res').hidden = !has;
+            if (!has) return;
+            var tNow = n * num('c-now') / 60, tKc = n * num('c-after') / 60, f = fee(n);
+            var now = tNow * rate, kc = tKc * rate + f, m = now - kc;
+            setT('o-now', yen(now) + '／月'); setT('o-kc', yen(kc) + '／月');
+            setT('o-bd', '内訳：確認の時間 ' + yen(tKc * rate) + '＋利用料 ' + yen(f));
+            setT('o-tnow', hrs(tNow)); setT('o-tkc', hrs(tKc));
+            setT('o-ml', m < 0 ? '月に増える費用' : '月に減る費用');
+            setT('o-m', yen(Math.abs(m))); setT('o-y', yen(Math.abs(m) * 12));
+            var mx = Math.max(now, kc, 1);
+            document.getElementById('b-now').style.width = (now / mx * 100) + '%';
+            document.getElementById('b-kc').style.width = (kc / mx * 100) + '%';
+            document.getElementById('o-m').classList.toggle('neg', m < 0);
+            document.getElementById('o-neg').hidden = m >= 0;
           }
           var ci = document.getElementById('calc-in');
           if (ci) { ci.addEventListener('input', function () { calc(); if (!calcUsed) { calcUsed = true; kcEv('calculator_use', { cta_position: 'calc' }); } }); calc(); }
